@@ -808,14 +808,14 @@ export function scaleFromCenter(extent, value) {
  * @return {boolean} The segment intersects the extent.
  */
 export function intersectsSegment(extent, start, end) {
-  let intersects = false;
+  let intersecting = false;
   const startRel = coordinateRelationship(extent, start);
   const endRel = coordinateRelationship(extent, end);
   if (
     startRel === Relationship.INTERSECTING ||
     endRel === Relationship.INTERSECTING
   ) {
-    intersects = true;
+    intersecting = true;
   } else {
     const minX = extent[0];
     const minY = extent[1];
@@ -830,37 +830,37 @@ export function intersectsSegment(extent, start, end) {
     if (!!(endRel & Relationship.ABOVE) && !(startRel & Relationship.ABOVE)) {
       // potentially intersects top
       x = endX - (endY - maxY) / slope;
-      intersects = x >= minX && x <= maxX;
+      intersecting = x >= minX && x <= maxX;
     }
     if (
-      !intersects &&
+      !intersecting &&
       !!(endRel & Relationship.RIGHT) &&
       !(startRel & Relationship.RIGHT)
     ) {
       // potentially intersects right
       y = endY - (endX - maxX) * slope;
-      intersects = y >= minY && y <= maxY;
+      intersecting = y >= minY && y <= maxY;
     }
     if (
-      !intersects &&
+      !intersecting &&
       !!(endRel & Relationship.BELOW) &&
       !(startRel & Relationship.BELOW)
     ) {
       // potentially intersects bottom
       x = endX - (endY - minY) / slope;
-      intersects = x >= minX && x <= maxX;
+      intersecting = x >= minX && x <= maxX;
     }
     if (
-      !intersects &&
+      !intersecting &&
       !!(endRel & Relationship.LEFT) &&
       !(startRel & Relationship.LEFT)
     ) {
       // potentially intersects left
       y = endY - (endX - minX) * slope;
-      intersects = y >= minY && y <= maxY;
+      intersecting = y >= minY && y <= maxY;
     }
   }
-  return intersects;
+  return intersecting;
 }
 
 /**
