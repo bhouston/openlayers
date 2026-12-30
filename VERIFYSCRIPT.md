@@ -131,13 +131,14 @@ npx verifyscript@0.0.22 check --isolated \
   src/ol/style/Text.js \
   src/ol/tilecoord.js \
   src/ol/tilegrid/TileGrid.js \
+  src/ol/tileurlfunction.js \
   src/ol/transform.js \
   src/ol/webgl/Buffer.js \
   src/ol/webgl/Helper.js \
   src/ol/webgl/RenderTarget.js
 ```
 
-The check verifies 396 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
+The check verifies 398 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
 
 The contracts cover:
 

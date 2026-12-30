@@ -5,6 +5,8 @@ import {modulo} from './math.js';
 import {hash as tileCoordHash} from './tilecoord.js';
 import {renderXYZTemplate} from './uri.js';
 
+/** @import {default as Projection} from './proj/Projection.js' */
+
 /**
  * @param {string} template Template.
  * @param {import("./tilegrid/TileGrid.js").default|null} tileGrid Tile grid.
@@ -77,10 +79,11 @@ export function createFromTileUrlFunctions(tileUrlFunctions) {
 }
 
 /**
- * @param {import("./tilecoord.js").TileCoord} tileCoord Tile coordinate.
+ * @param {Array<number>} tileCoord Tile coordinate.
  * @param {number} pixelRatio Pixel ratio.
- * @param {import("./proj/Projection.js").default} projection Projection.
+ * @param {Projection} projection Projection.
  * @return {string|undefined} Tile URL.
+ * @ensures result === undefined
  */
 export function nullTileUrlFunction(tileCoord, pixelRatio, projection) {
   return undefined;
