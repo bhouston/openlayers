@@ -82,7 +82,7 @@ import {getUid} from './util.js';
  */
 
 /**
- * @typedef {function(Map, FrameState): any} PostRenderFunction
+ * @typedef {function(OLMap, FrameState): any} PostRenderFunction
  */
 
 /**
@@ -200,7 +200,7 @@ function removeLayerMapProperty(layer) {
 
 /**
  * @param {import("./layer/Base.js").default} layer Layer.
- * @param {Map} map Map.
+ * @param {OLMap} map Map.
  */
 function setLayerMapProperty(layer, map) {
   if (layer instanceof Layer) {
@@ -267,7 +267,7 @@ function setLayerMapProperty(layer, map) {
  * @fires import("./render/Event.js").default#rendercomplete
  * @api
  */
-class Map extends BaseObject {
+class OLMap extends BaseObject {
   /**
    * @param {MapOptions} [options] Map options.
    */
@@ -404,17 +404,17 @@ class Map extends BaseObject {
      * @private
      * @type {HTMLElement|undefined}
      */
-    this.viewport_;
+    this.viewport_ = undefined;
     /**
      * @private
      * @type {HTMLElement|undefined}
      */
-    this.overlayContainer_;
+    this.overlayContainer_ = undefined;
     /**
      * @private
      * @type {HTMLElement|undefined}
      */
-    this.overlayContainerStopEvent_;
+    this.overlayContainerStopEvent_ = undefined;
     if (!WORKER_OFFSCREEN_CANVAS) {
       this.viewport_ = document.createElement('div');
       this.viewport_.className =
@@ -2118,4 +2118,4 @@ function createOptionsInternal(options) {
     values: values,
   };
 }
-export default Map;
+export default OLMap;

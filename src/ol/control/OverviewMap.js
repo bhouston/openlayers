@@ -2,7 +2,7 @@
  * @module ol/control/OverviewMap
  */
 import Collection from '../Collection.js';
-import Map from '../Map.js';
+import OLMap from '../Map.js';
 import MapEventType from '../MapEventType.js';
 import MapProperty from '../MapProperty.js';
 import ObjectEventType from '../ObjectEventType.js';
@@ -173,14 +173,14 @@ class OverviewMap extends Control {
      */
     this.view_ = options.view;
 
-    const ovmap = new Map({
+    const ovmap = new OLMap({
       view: options.view,
       controls: new Collection(),
       interactions: new Collection(),
     });
 
     /**
-     * @type {Map}
+     * @type {OLMap}
      * @private
      */
     this.ovmap_ = ovmap;
