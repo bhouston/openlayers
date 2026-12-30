@@ -651,6 +651,7 @@ class Draw extends PointerInteraction {
    * Get if this interaction is in freehand mode.
    * @return {boolean} Freehand drawing.
    * @api
+   * @ensures result === this.freehand_
    */
   getFreehand() {
     return this.freehand_;

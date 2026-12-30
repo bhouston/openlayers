@@ -191,6 +191,9 @@ export function toFixed(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The nearest integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function round(n, decimals) {
   return Math.round(toFixed(n, decimals));
@@ -202,6 +205,9 @@ export function round(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The next smaller integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function floor(n, decimals) {
   return Math.floor(toFixed(n, decimals));
@@ -213,6 +219,9 @@ export function floor(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The next bigger integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function ceil(n, decimals) {
   return Math.ceil(toFixed(n, decimals));

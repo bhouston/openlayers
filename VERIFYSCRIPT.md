@@ -84,6 +84,7 @@ npx verifyscript@0.0.22 check --isolated \
   src/ol/render/webgl/encodeUtil.js \
   src/ol/render/webgl/float64Util.js \
   src/ol/render/webgl/style.js \
+  src/ol/renderer/Layer.js \
   src/ol/renderer/Map.js \
   src/ol/renderer/canvas/TileLayer.js \
   src/ol/renderer/vector.js \
@@ -136,7 +137,7 @@ npx verifyscript@0.0.22 check --isolated \
   src/ol/webgl/RenderTarget.js
 ```
 
-The check verifies 372 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
+The check verifies 396 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
 
 The contracts cover:
 

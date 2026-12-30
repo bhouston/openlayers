@@ -11,6 +11,8 @@ import {
 import {abstract, getUid} from '../util.js';
 import Source from './Source.js';
 
+/** @import Projection from '../proj/Projection.js' */
+
 /** @import TileGrid from '../tilegrid/TileGrid.js' */
 
 /***
@@ -128,8 +130,9 @@ class TileSource extends Source {
   }
 
   /**
-   * @param {import("../proj/Projection.js").default} projection Projection.
+   * @param {Projection} projection Projection.
    * @return {number} Gutter.
+   * @ensures result === 0
    */
   getGutterForProjection(projection) {
     return 0;
