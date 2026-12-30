@@ -123,6 +123,7 @@ export function closestSquaredDistanceXY(extent, x, y) {
  * @requires extent.length === 4 && coordinate.length >= 2
  * @ensures implies(result, extent[0] <= coordinate[0] && coordinate[0] <= extent[2])
  * @ensures implies(result, extent[1] <= coordinate[1] && coordinate[1] <= extent[3])
+ * @ensures implies(extent[0] <= coordinate[0] && coordinate[0] <= extent[2] && extent[1] <= coordinate[1] && coordinate[1] <= extent[3], result)
  */
 export function containsCoordinate(extent, coordinate) {
   return containsXY(extent, coordinate[0], coordinate[1]);
@@ -144,6 +145,7 @@ export function containsCoordinate(extent, coordinate) {
  * @ensures implies(result && extent2[1] <= extent2[3], extent1[1] <= extent1[3])
  * @ensures implies(extent1[0] > extent2[0] || extent1[1] > extent2[1], !result)
  * @ensures implies(extent1[2] < extent2[2] || extent1[3] < extent2[3], !result)
+ * @ensures implies(extent1[0] <= extent2[0] && extent1[1] <= extent2[1] && extent2[2] <= extent1[2] && extent2[3] <= extent1[3], result)
  */
 export function containsExtent(extent1, extent2) {
   return (
@@ -165,7 +167,7 @@ export function containsExtent(extent1, extent2) {
  * @requires extent.length === 4
  * @ensures implies(result, extent[0] <= extent[2] && extent[1] <= extent[3])
  * @ensures implies(x < extent[0] || x > extent[2] || y < extent[1] || y > extent[3], !result)
- * @ensures implies(result, extent[0] <= x && x <= extent[2] && extent[1] <= y && y <= extent[3])
+ * @ensures result === (extent[0] <= x && x <= extent[2] && extent[1] <= y && y <= extent[3])
  */
 export function containsXY(extent, x, y) {
   return extent[0] <= x && x <= extent[2] && extent[1] <= y && y <= extent[3];
@@ -808,7 +810,7 @@ export function getWidth(extent) {
  * @requires extent1.length === 4 && extent2.length === 4
  * @ensures implies(extent1[2] < extent2[0] || extent2[2] < extent1[0], !result)
  * @ensures implies(extent1[3] < extent2[1] || extent2[3] < extent1[1], !result)
- * @ensures implies(result, extent1[0] <= extent2[2] && extent2[0] <= extent1[2] && extent1[1] <= extent2[3] && extent2[1] <= extent1[3])
+ * @ensures result === (extent1[0] <= extent2[2] && extent2[0] <= extent1[2] && extent1[1] <= extent2[3] && extent2[1] <= extent1[3])
  */
 export function intersects(extent1, extent2) {
   return (

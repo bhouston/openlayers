@@ -148,7 +148,7 @@ export function toRadians(angleInDegrees) {
  * @return {number} Modulo.
  * @numeric int
  * @requires b !== 0 && Math.abs(b) <= 90000000
- * @ensures implies(b > 0, 0 <= result && result < b)
+ * @ensures implies(b > 0, 0 <= result && result < b) && implies(0 <= a && a < b, result === a)
  * @ensures implies(b < 0, b < result && result <= 0)
  */
 export function modulo(a, b) {
