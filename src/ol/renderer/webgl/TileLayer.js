@@ -107,7 +107,7 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
     this.indices_.fromArray([0, 1, 3, 1, 2, 3]);
 
     /**
-     * @type {Array<import("../../webgl/PaletteTexture.js").default>}
+     * @type {Array<import("../../webgl/PaletteTexture.js").default>|undefined}
      * @private
      */
     this.paletteTextures_ = options.paletteTextures || [];
@@ -121,7 +121,7 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
     super.reset(options);
     if (this.helper) {
       const gl = this.helper.getGL();
-      for (const paletteTexture of this.paletteTextures_) {
+      for (const paletteTexture of this.paletteTextures_ ?? []) {
         paletteTexture.delete(gl);
       }
     }
@@ -140,7 +140,7 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
         this.helper.deleteProgram(previousProgram);
       }
       const gl = this.helper.getGL();
-      for (const paletteTexture of this.paletteTextures_) {
+      for (const paletteTexture of this.paletteTextures_ ?? []) {
         // upload the texture data
         paletteTexture.getTexture(gl);
       }
@@ -154,7 +154,7 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
     super.afterHelperCreated();
 
     const gl = this.helper.getGL();
-    for (const paletteTexture of this.paletteTextures_) {
+    for (const paletteTexture of this.paletteTextures_ ?? []) {
       // upload the texture data
       paletteTexture.getTexture(gl);
     }
@@ -175,7 +175,7 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
   removeHelper() {
     if (this.helper) {
       const gl = this.helper.getGL();
-      for (const paletteTexture of this.paletteTextures_) {
+      for (const paletteTexture of this.paletteTextures_ ?? []) {
         paletteTexture.delete(gl);
       }
       if (this.program_) {
@@ -254,12 +254,13 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
       ++textureSlot;
     }
 
+    const paletteTextures = this.paletteTextures_ ?? [];
     for (
       let paletteIndex = 0;
-      paletteIndex < this.paletteTextures_.length;
+      paletteIndex < paletteTextures.length;
       ++paletteIndex
     ) {
-      const paletteTexture = this.paletteTextures_[paletteIndex];
+      const paletteTexture = paletteTextures[paletteIndex];
       const texture = paletteTexture.getTexture(gl);
       this.helper.bindTexture(texture, textureSlot, paletteTexture.name);
       ++textureSlot;
@@ -445,10 +446,12 @@ class WebGLTileLayerRenderer extends WebGLBaseTileLayerRenderer {
     const helper = this.helper;
     if (helper) {
       const gl = helper.getGL();
-      for (const paletteTexture of this.paletteTextures_) {
+      for (const paletteTexture of this.paletteTextures_ ?? []) {
         paletteTexture.delete(gl);
       }
-      this.paletteTextures_.length = 0;
+      if (this.paletteTextures_) {
+        this.paletteTextures_.length = 0;
+      }
 
       const program = this.program_;
       if (program) {

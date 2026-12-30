@@ -84,7 +84,7 @@ class IconImage extends EventTarget {
     /**
      * @private
      */
-    this.tainted_;
+    this.tainted_ = undefined;
 
     /**
      * @private

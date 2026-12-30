@@ -18,11 +18,10 @@ export function readBoolean(node) {
  * @return {boolean|undefined} Boolean.
  */
 export function readBooleanString(string) {
-  const m = /^\s*(true|1)|(false|0)\s*$/.exec(string);
-  if (m) {
-    return m[1] !== undefined || false;
+  if (/^\s*(true|1)/.test(string)) {
+    return true;
   }
-  return undefined;
+  return /(false|0)\s*$/.test(string) ? false : undefined;
 }
 
 /**
@@ -50,9 +49,8 @@ export function readDecimal(node) {
  */
 export function readDecimalString(string) {
   // FIXME check spec
-  const m = /^\s*([+\-]?\d*\.?\d+(?:e[+\-]?\d+)?)\s*$/i.exec(string);
-  if (m) {
-    return parseFloat(m[1]);
+  if (/^\s*([+\-]?\d*\.?\d+(?:e[+\-]?\d+)?)\s*$/i.test(string)) {
+    return parseFloat(string);
   }
   return undefined;
 }
@@ -71,9 +69,8 @@ export function readPositiveInteger(node) {
  * @return {number|undefined} Non negative integer.
  */
 export function readNonNegativeIntegerString(string) {
-  const m = /^\s*(\d+)\s*$/.exec(string);
-  if (m) {
-    return parseInt(m[1], 10);
+  if (/^\s*(\d+)\s*$/.test(string)) {
+    return parseInt(string, 10);
   }
   return undefined;
 }

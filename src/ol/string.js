@@ -15,7 +15,7 @@ export function padNumber(number, width, precision) {
   decimal = decimal === -1 ? numberString.length : decimal;
   return decimal > width
     ? numberString
-    : new Array(1 + width - decimal).join('0') + numberString;
+    : '0'.repeat(width - decimal) + numberString;
 }
 
 /**

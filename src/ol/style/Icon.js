@@ -266,7 +266,7 @@ class Icon extends ImageStyle {
     /**
      * @private
      */
-    this.initialOptions_;
+    this.initialOptions_ = undefined;
 
     /**
      * Calculate the scale if width or height were given.
