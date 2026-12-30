@@ -87,7 +87,7 @@ export function clone(extent, dest) {
 }
 
 /**
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @param {number} x X.
  * @param {number} y Y.
  * @return {number} Closest squared distance.
@@ -114,10 +114,13 @@ export function closestSquaredDistanceXY(extent, x, y) {
 /**
  * Check if the passed coordinate is contained or on the edge of the extent.
  *
- * @param {Extent} extent Extent.
- * @param {import("./coordinate.js").Coordinate} coordinate Coordinate.
+ * @param {Array<number>} extent Extent.
+ * @param {Array<number>} coordinate Coordinate.
  * @return {boolean} The coordinate is contained in the extent.
  * @api
+ * @requires extent.length >= 4 && coordinate.length >= 2
+ * @ensures implies(result, extent[0] <= coordinate[0] && coordinate[0] <= extent[2])
+ * @ensures implies(result, extent[1] <= coordinate[1] && coordinate[1] <= extent[3])
  */
 export function containsCoordinate(extent, coordinate) {
   return containsXY(extent, coordinate[0], coordinate[1]);
@@ -129,11 +132,16 @@ export function containsCoordinate(extent, coordinate) {
  * An extent is deemed contained if it lies completely within the other extent,
  * including if they share one or more edges.
  *
- * @param {Extent} extent1 Extent 1.
- * @param {Extent} extent2 Extent 2.
+ * @param {Array<number>} extent1 Extent 1.
+ * @param {Array<number>} extent2 Extent 2.
  * @return {boolean} The second extent is contained by or on the edge of the
  *     first.
  * @api
+ * @requires extent1.length >= 4 && extent2.length >= 4
+ * @ensures implies(result && extent2[0] <= extent2[2], extent1[0] <= extent1[2])
+ * @ensures implies(result && extent2[1] <= extent2[3], extent1[1] <= extent1[3])
+ * @ensures implies(extent1[0] > extent2[0] || extent1[1] > extent2[1], !result)
+ * @ensures implies(extent1[2] < extent2[2] || extent1[3] < extent2[3], !result)
  */
 export function containsExtent(extent1, extent2) {
   return (
@@ -147,11 +155,15 @@ export function containsExtent(extent1, extent2) {
 /**
  * Check if the passed coordinate is contained or on the edge of the extent.
  *
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @param {number} x X coordinate.
  * @param {number} y Y coordinate.
  * @return {boolean} The x, y values are contained in the extent.
  * @api
+ * @requires extent.length >= 4
+ * @ensures implies(result, extent[0] <= extent[2] && extent[1] <= extent[3])
+ * @ensures implies(x < extent[0] || x > extent[2] || y < extent[1] || y > extent[3], !result)
+ * @ensures implies(result, extent[0] <= x && x <= extent[2] && extent[1] <= y && y <= extent[3])
  */
 export function containsXY(extent, x, y) {
   return extent[0] <= x && x <= extent[2] && extent[1] <= y && y <= extent[3];
@@ -190,7 +202,7 @@ export function coordinateRelationship(extent, coordinate) {
 
 /**
  * Create an empty extent.
- * @return {Extent} Empty extent.
+ * @return {Array<number>} Empty extent.
  * @api
  */
 export function createEmpty() {
@@ -278,10 +290,14 @@ export function createOrUpdateFromRings(rings, dest) {
 
 /**
  * Determine if two extents are equivalent.
- * @param {Extent} extent1 Extent 1.
- * @param {Extent} extent2 Extent 2.
+ * @param {Array<number>} extent1 Extent 1.
+ * @param {Array<number>} extent2 Extent 2.
  * @return {boolean} The two extents are equivalent.
  * @api
+ * @requires extent1.length >= 4 && extent2.length >= 4
+ * @ensures implies(result, extent1[0] === extent2[0] && extent1[1] === extent2[1])
+ * @ensures implies(result, extent1[2] === extent2[2] && extent1[3] === extent2[3])
+ * @ensures implies(!result, extent1[0] !== extent2[0] || extent1[1] !== extent2[1] || extent1[2] !== extent2[2] || extent1[3] !== extent2[3])
  */
 export function equals(extent1, extent2) {
   return (
@@ -294,8 +310,8 @@ export function equals(extent1, extent2) {
 
 /**
  * Determine if two extents are approximately equivalent.
- * @param {Extent} extent1 Extent 1.
- * @param {Extent} extent2 Extent 2.
+ * @param {Array<number>} extent1 Extent 1.
+ * @param {Array<number>} extent2 Extent 2.
  * @param {number} tolerance Tolerance in extent coordinate units.
  * @return {boolean} The two extents differ by less than the tolerance.
  */
@@ -439,7 +455,7 @@ export function forEachCorner(extent, callback) {
 
 /**
  * Get the size of an extent.
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @return {number} Area.
  * @api
  */
@@ -453,9 +469,12 @@ export function getArea(extent) {
 
 /**
  * Get the bottom left coordinate of an extent.
- * @param {Extent} extent Extent.
- * @return {import("./coordinate.js").Coordinate} Bottom left coordinate.
+ * @param {Array<number>} extent Extent.
+ * @return {Array<number>} Bottom left coordinate.
  * @api
+ * @requires extent.length >= 4
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], extent[0]) && Object.is(result[1], extent[1])
  */
 export function getBottomLeft(extent) {
   return [extent[0], extent[1]];
@@ -463,9 +482,12 @@ export function getBottomLeft(extent) {
 
 /**
  * Get the bottom right coordinate of an extent.
- * @param {Extent} extent Extent.
- * @return {import("./coordinate.js").Coordinate} Bottom right coordinate.
+ * @param {Array<number>} extent Extent.
+ * @return {Array<number>} Bottom right coordinate.
  * @api
+ * @requires extent.length >= 4
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], extent[2]) && Object.is(result[1], extent[1])
  */
 export function getBottomRight(extent) {
   return [extent[2], extent[1]];
@@ -473,8 +495,8 @@ export function getBottomRight(extent) {
 
 /**
  * Get the center coordinate of an extent.
- * @param {Extent} extent Extent.
- * @return {import("./coordinate.js").Coordinate} Center.
+ * @param {Array<number>} extent Extent.
+ * @return {Array<number>} Center.
  * @api
  */
 export function getCenter(extent) {
@@ -504,8 +526,8 @@ export function getCorner(extent, corner) {
 }
 
 /**
- * @param {Extent} extent1 Extent 1.
- * @param {Extent} extent2 Extent 2.
+ * @param {Array<number>} extent1 Extent 1.
+ * @param {Array<number>} extent2 Extent 2.
  * @return {number} Enlarged area.
  */
 export function getEnlargedArea(extent1, extent2) {
@@ -574,7 +596,7 @@ export function getRotatedViewport(center, resolution, rotation, size) {
 
 /**
  * Get the height of an extent.
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @return {number} Height.
  * @api
  */
@@ -697,7 +719,7 @@ export function getDifference(extent1, extent2) {
 }
 
 /**
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @return {number} Margin.
  */
 export function getMargin(extent) {
@@ -706,8 +728,8 @@ export function getMargin(extent) {
 
 /**
  * Get the size (width, height) of an extent.
- * @param {Extent} extent The extent.
- * @return {import("./size.js").Size} The extent size.
+ * @param {Array<number>} extent The extent.
+ * @return {Array<number>} The extent size.
  * @api
  */
 export function getSize(extent) {
@@ -716,9 +738,12 @@ export function getSize(extent) {
 
 /**
  * Get the top left coordinate of an extent.
- * @param {Extent} extent Extent.
- * @return {import("./coordinate.js").Coordinate} Top left coordinate.
+ * @param {Array<number>} extent Extent.
+ * @return {Array<number>} Top left coordinate.
  * @api
+ * @requires extent.length >= 4
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], extent[0]) && Object.is(result[1], extent[3])
  */
 export function getTopLeft(extent) {
   return [extent[0], extent[3]];
@@ -726,9 +751,12 @@ export function getTopLeft(extent) {
 
 /**
  * Get the top right coordinate of an extent.
- * @param {Extent} extent Extent.
- * @return {import("./coordinate.js").Coordinate} Top right coordinate.
+ * @param {Array<number>} extent Extent.
+ * @return {Array<number>} Top right coordinate.
  * @api
+ * @requires extent.length >= 4
+ * @ensures result.length === 2
+ * @ensures Object.is(result[0], extent[2]) && Object.is(result[1], extent[3])
  */
 export function getTopRight(extent) {
   return [extent[2], extent[3]];
@@ -736,7 +764,7 @@ export function getTopRight(extent) {
 
 /**
  * Get the width of an extent.
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @return {number} Width.
  * @api
  */
@@ -746,10 +774,14 @@ export function getWidth(extent) {
 
 /**
  * Determine if one extent intersects another.
- * @param {Extent} extent1 Extent 1.
- * @param {Extent} extent2 Extent.
+ * @param {Array<number>} extent1 Extent 1.
+ * @param {Array<number>} extent2 Extent.
  * @return {boolean} The two extents intersect.
  * @api
+ * @requires extent1.length >= 4 && extent2.length >= 4
+ * @ensures implies(extent1[2] < extent2[0] || extent2[2] < extent1[0], !result)
+ * @ensures implies(extent1[3] < extent2[1] || extent2[3] < extent1[1], !result)
+ * @ensures implies(result, extent1[0] <= extent2[2] && extent2[0] <= extent1[2] && extent1[1] <= extent2[3] && extent2[1] <= extent1[3])
  */
 export function intersects(extent1, extent2) {
   return (
@@ -762,9 +794,12 @@ export function intersects(extent1, extent2) {
 
 /**
  * Determine if an extent is empty.
- * @param {Extent} extent Extent.
+ * @param {Array<number>} extent Extent.
  * @return {boolean} Is empty.
  * @api
+ * @requires extent.length >= 4
+ * @ensures implies(result, extent[2] < extent[0] || extent[3] < extent[1])
+ * @ensures implies(extent[0] <= extent[2] && extent[1] <= extent[3], !result)
  */
 export function isEmpty(extent) {
   return extent[2] < extent[0] || extent[3] < extent[1];
@@ -1011,8 +1046,8 @@ export function subtractExtents(base, subtract) {
 }
 
 /**
- * @param {Extent} extent Extent that repeats every world.
- * @param {Extent} targetExtent Extent to be covered.
+ * @param {Array<number>} extent Extent that repeats every world.
+ * @param {Array<number>} targetExtent Extent to be covered.
  * @param {number} [worldWidth] World width, or `undefined` if the extent does not repeat.
  * @return {Array<number>} Horizontal offsets of the copies that intersect the target extent.
  */

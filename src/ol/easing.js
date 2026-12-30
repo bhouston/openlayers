@@ -37,6 +37,9 @@ export function inAndOut(t) {
  * @param {number} t Input between 0 and 1.
  * @return {number} Output between 0 and 1.
  * @api
+ * @requires 0 <= t && t <= 1
+ * @ensures 0 <= result && result <= 1
+ * @ensures implies(t === 0, result === 0) && implies(t === 1, result === 1)
  */
 export function linear(t) {
   return t;

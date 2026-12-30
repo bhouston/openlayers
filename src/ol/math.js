@@ -9,6 +9,9 @@
  * @param {number} max The maximum value to return.
  * @return {number} The input number if it is within bounds, or the nearest
  *     number within the bounds.
+ * @requires min <= max && !Number.isNaN(value)
+ * @ensures min <= result && result <= max
+ * @ensures implies(min <= value && value <= max, result === value)
  */
 export function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -149,6 +152,9 @@ export function modulo(a, b) {
  * @param {number} b Number
  * @param {number} x Value to be interpolated.
  * @return {number} Interpolated value.
+ * @requires Math.abs(a) <= 1e15 && Math.abs(b) <= 1e15
+ * @ensures implies(x === 0, result === a)
+ * @ensures implies(a === b && 0 <= x && x <= 1, result === a)
  */
 export function lerp(a, b, x) {
   return a + x * (b - a);
@@ -159,6 +165,9 @@ export function lerp(a, b, x) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The input number with a limited number of decimal digits.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function toFixed(n, decimals) {
   const factor = Math.pow(10, decimals);
