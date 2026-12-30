@@ -240,7 +240,8 @@ class Projection {
   }
 
   /**
-   * @param {import("../tilegrid/TileGrid.js").default} tileGrid The default tile grid.
+   * @param {TileGrid} tileGrid The default tile grid.
+   * @ensures this.defaultTileGrid_ !== null
    */
   setDefaultTileGrid(tileGrid) {
     this.defaultTileGrid_ = tileGrid;

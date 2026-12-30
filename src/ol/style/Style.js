@@ -353,8 +353,9 @@ class Style {
 
   /**
    * Set the image style.
-   * @param {import("./Image.js").default} image Image style.
+   * @param {Image} image Image style.
    * @api
+   * @ensures this.image_ !== null
    */
   setImage(image) {
     this.image_ = image;

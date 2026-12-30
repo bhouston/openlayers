@@ -159,8 +159,9 @@ class Source extends BaseObject {
   }
 
   /**
-   * @param {import("../proj/Projection.js").default} [projection] Projection.
+   * @param {Projection} [projection] Projection.
    * @return {Array<number>|null} Resolutions.
+   * @ensures result === null
    */
   getResolutions(projection) {
     return null;

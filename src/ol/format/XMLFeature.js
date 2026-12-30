@@ -6,6 +6,8 @@ import FeatureFormat from '../format/Feature.js';
 import {abstract} from '../util.js';
 import {getXMLSerializer, isDocument, parse} from '../xml.js';
 
+/** @import {default as Projection} from '../proj/Projection.js' */
+
 /**
  * @classdesc
  * Abstract base class; normally only used for creating subclasses and not
@@ -209,7 +211,8 @@ class XMLFeature extends FeatureFormat {
   /**
    * @param {Document} doc Document.
    * @protected
-   * @return {import("../proj/Projection.js").default|undefined} Projection.
+   * @return {Projection|undefined} Projection.
+   * @ensures (result === undefined) === (this.dataProjection === undefined)
    */
   readProjectionFromDocument(doc) {
     return this.dataProjection;
@@ -218,7 +221,8 @@ class XMLFeature extends FeatureFormat {
   /**
    * @param {Element} node Node.
    * @protected
-   * @return {import("../proj/Projection.js").default|undefined} Projection.
+   * @return {Projection|undefined} Projection.
+   * @ensures (result === undefined) === (this.dataProjection === undefined)
    */
   readProjectionFromNode(node) {
     return this.dataProjection;

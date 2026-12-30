@@ -58,6 +58,7 @@ npx verifyscript@0.0.22 check --isolated \
   src/ol/geom/flat/simplify.js \
   src/ol/interaction/DblClickDragZoom.js \
   src/ol/interaction/Draw.js \
+  src/ol/interaction/Extent.js \
   src/ol/interaction/Interaction.js \
   src/ol/interaction/Link.js \
   src/ol/interaction/MouseWheelZoom.js \
@@ -138,7 +139,7 @@ npx verifyscript@0.0.22 check --isolated \
   src/ol/webgl/RenderTarget.js
 ```
 
-The check verifies 398 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
+The check verifies 406 functions with no diagnostics. It takes several minutes. To check one file, pass only that file.
 
 The contracts cover:
 
