@@ -273,6 +273,7 @@ class RenderFeature {
    * determining the geometry type in style function (see {@link #getType}).
    * @return {RenderFeature} Feature.
    * @api
+   * @ensures result === this
    */
   getGeometry() {
     return this;
@@ -281,6 +282,7 @@ class RenderFeature {
   /**
    * @param {number} squaredTolerance Squared tolerance.
    * @return {RenderFeature} Simplified geometry.
+   * @ensures result === this
    */
   getSimplifiedGeometry(squaredTolerance) {
     return this;

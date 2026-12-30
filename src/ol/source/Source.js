@@ -90,7 +90,7 @@ class Source extends BaseObject {
 
     /**
      * @private
-     * @type {import("./Source.js").State}
+     * @type {'undefined'|'loading'|'ready'|'error'}
      */
     this.state_ = options.state !== undefined ? options.state : 'ready';
 
@@ -206,8 +206,9 @@ class Source extends BaseObject {
 
   /**
    * Get the state of the source, see {@link import("./Source.js").State} for possible states.
-   * @return {import("./Source.js").State} State.
+   * @return {'undefined'|'loading'|'ready'|'error'} State.
    * @api
+   * @ensures result === this.state_
    */
   getState() {
     return this.state_;

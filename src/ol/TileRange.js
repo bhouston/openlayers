@@ -150,6 +150,8 @@ class TileRange {
  * @param {number} maxY Maximum Y.
  * @param {TileRange} [tileRange] TileRange.
  * @return {TileRange} Tile range.
+ * @ensures Object.is(result.minX, minX) && Object.is(result.maxX, maxX)
+ * @ensures Object.is(result.minY, minY) && Object.is(result.maxY, maxY)
  */
 export function createOrUpdate(minX, maxX, minY, maxY, tileRange) {
   if (tileRange !== undefined) {

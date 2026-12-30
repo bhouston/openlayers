@@ -309,6 +309,7 @@ class Attribution extends Control {
    * Return `true` if the attribution is collapsible, `false` otherwise.
    * @return {boolean} True if the widget is collapsible.
    * @api
+   * @ensures result === this.collapsible_
    */
   getCollapsible() {
     return this.collapsible_;
@@ -354,6 +355,7 @@ class Attribution extends Control {
    * otherwise.
    * @return {boolean} True if the widget is collapsed.
    * @api
+   * @ensures result === this.collapsed_
    */
   getCollapsed() {
     return this.collapsed_;

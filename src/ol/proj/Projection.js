@@ -77,7 +77,7 @@ class Projection {
      * `this.extent_` and `this.worldExtent_` must be configured properly for each
      * tile.
      * @private
-     * @type {import("./Units.js").Units}
+     * @type {'radians'|'degrees'|'ft'|'m'|'pixels'|'tile-pixels'|'us-ft'}
      */
     this.units_ = /** @type {import("./Units.js").Units} */ (options.units);
 
@@ -167,8 +167,9 @@ class Projection {
 
   /**
    * Get the units of this projection.
-   * @return {import("./Units.js").Units} Units.
+   * @return {'radians'|'degrees'|'ft'|'m'|'pixels'|'tile-pixels'|'us-ft'} Units.
    * @api
+   * @ensures result === this.units_
    */
   getUnits() {
     return this.units_;
