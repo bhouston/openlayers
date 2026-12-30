@@ -718,8 +718,9 @@ class OverviewMap extends Control {
 
   /**
    * Return the overview map.
-   * @return {import("../Map.js").default} Overview map.
+   * @return {OLMap} Overview map.
    * @api
+   * @ensures result === this.ovmap_
    */
   getOverviewMap() {
     return this.ovmap_;

@@ -123,6 +123,7 @@ class TextFeature extends FeatureFormat {
    * @param {string} text Text.
    * @protected
    * @return {import("../proj/Projection.js").default|undefined} Projection.
+   * @ensures (result === undefined) === (this.dataProjection === undefined)
    */
   readProjectionFromText(text) {
     return this.dataProjection;

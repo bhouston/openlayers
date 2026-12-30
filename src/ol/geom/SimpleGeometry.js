@@ -128,6 +128,7 @@ class SimpleGeometry extends Geometry {
    * segments.
    * @protected
    * @return {Array<number>|null} Ends.
+   * @ensures result === null
    */
   getSegmentEnds() {
     return null;
@@ -243,6 +244,7 @@ class SimpleGeometry extends Geometry {
 
   /**
    * @return {number} Stride.
+   * @ensures Object.is(result, this.stride)
    */
   getStride() {
     return this.stride;

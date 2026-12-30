@@ -386,6 +386,7 @@ class MultiLineString extends SimpleGeometry {
    * @protected
    * @return {Array<number>} Ends.
    * @override
+   * @ensures result.length === this.ends_.length
    */
   getSegmentEnds() {
     return this.getEnds();

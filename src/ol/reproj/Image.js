@@ -22,6 +22,8 @@ import {fromResolutionLike} from '../resolution.js';
 import Triangulation from './Triangulation.js';
 import {ERROR_THRESHOLD} from './common.js';
 
+/** @import Projection from '../proj/Projection.js' */
+
 /**
  * @typedef {function(import("../extent.js").Extent, number, number) : import("../Image.js").default|null} FunctionType
  */
@@ -33,8 +35,8 @@ import {ERROR_THRESHOLD} from './common.js';
  */
 class ReprojImage extends ImageWrapper {
   /**
-   * @param {import("../proj/Projection.js").default} sourceProj Source projection (of the data).
-   * @param {import("../proj/Projection.js").default} targetProj Target projection.
+   * @param {Projection} sourceProj Source projection (of the data).
+   * @param {Projection} targetProj Target projection.
    * @param {import("../extent.js").Extent} targetExtent Target extent.
    * @param {number} targetResolution Target resolution.
    * @param {number} pixelRatio Pixel ratio.
@@ -100,7 +102,7 @@ class ReprojImage extends ImageWrapper {
 
     /**
      * @private
-     * @type {import("../proj/Projection.js").default}
+     * @type {Projection}
      */
     this.targetProj_ = targetProj;
 
@@ -195,7 +197,8 @@ class ReprojImage extends ImageWrapper {
   }
 
   /**
-   * @return {import("../proj/Projection.js").default} Projection.
+   * @return {Projection} Projection.
+   * @ensures result === this.targetProj_
    */
   getProjection() {
     return this.targetProj_;

@@ -1728,8 +1728,13 @@ export function createBox() {
 /**
  * Get the drawing mode.  The mode for multi-part geometries is the same as for
  * their single-part cousins.
- * @param {import("../geom/Geometry.js").Type} type Geometry type.
- * @return {Mode} Drawing mode.
+ * @param {'Point'|'LineString'|'LinearRing'|'Polygon'|'MultiPoint'|'MultiLineString'|'MultiPolygon'|'GeometryCollection'|'Circle'} type Geometry type.
+ * @return {'Point'|'LineString'|'Polygon'|'Circle'} Drawing mode.
+ * @requires type !== 'LinearRing' && type !== 'GeometryCollection'
+ * @ensures implies(type === 'Point' || type === 'MultiPoint', result === 'Point')
+ * @ensures implies(type === 'LineString' || type === 'MultiLineString', result === 'LineString')
+ * @ensures implies(type === 'Polygon' || type === 'MultiPolygon', result === 'Polygon')
+ * @ensures implies(type === 'Circle', result === 'Circle')
  */
 function getMode(type) {
   switch (type) {
