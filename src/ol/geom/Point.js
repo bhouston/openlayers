@@ -83,9 +83,10 @@ class Point extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'Point'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'Point'
    */
   getType() {
     return 'Point';

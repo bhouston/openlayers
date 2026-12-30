@@ -110,6 +110,7 @@ class ImageTile extends Tile {
   /**
    * Get the referrer policy of the ImageTile.
    * @return {ReferrerPolicy|undefined} Referrer policy.
+   * @ensures (result === undefined) === (this.referrerPolicy_ === undefined)
    */
   getReferrerPolicy() {
     return this.referrerPolicy_;

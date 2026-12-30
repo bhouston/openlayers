@@ -291,6 +291,8 @@ export function radialDistance(
  * @param {number} value Value.
  * @param {number} tolerance Tolerance.
  * @return {number} Rounded value.
+ * @requires tolerance > 0 && tolerance <= 1e300
+ * @ensures implies(value === 0, result === 0)
  */
 export function snap(value, tolerance) {
   return tolerance * Math.round(value / tolerance);

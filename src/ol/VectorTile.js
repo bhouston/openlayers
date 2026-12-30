@@ -72,6 +72,7 @@ class VectorTile extends Tile {
 
   /**
    * @return {string} Tile url.
+   * @ensures result === this.url_
    */
   getTileUrl() {
     return this.url_;
@@ -90,6 +91,7 @@ class VectorTile extends Tile {
    * Get the features for this tile. Geometries will be in the view projection.
    * @return {Array<FeatureType>|null} Features.
    * @api
+   * @ensures (result === null) === (this.features_ === null)
    */
   getFeatures() {
     return this.features_;

@@ -324,6 +324,8 @@ class MouseWheelZoom extends Interaction {
    * @param {boolean} useAnchor true to zoom to the mouse's location, false
    * to zoom to the center of the map
    * @api
+   * @ensures this.useAnchor_ === useAnchor
+   * @ensures implies(!useAnchor, this.lastAnchor_ === null)
    */
   setMouseAnchor(useAnchor) {
     this.useAnchor_ = useAnchor;

@@ -538,6 +538,7 @@ class CanvasTileLayerRenderer extends CanvasLayerRenderer {
    * Determine whether tiles for next extent should be enqueued for rendering.
    * @return {boolean} Rendering tiles for next extent is supported.
    * @protected
+   * @ensures result === true
    */
   enqueueTilesForNextExtent() {
     return true;

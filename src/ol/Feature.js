@@ -197,6 +197,7 @@ class Feature extends BaseObject {
    * calling {@link module:ol/Feature~Feature#setId}.
    * @return {number|string|undefined} Id.
    * @api
+   * @ensures (result === undefined) === (this.id_ === undefined)
    */
   getId() {
     return this.id_;
@@ -208,6 +209,7 @@ class Feature extends BaseObject {
    * @return {string} Get the property name associated with the default geometry
    *     for this feature.
    * @api
+   * @ensures result === this.geometryName_
    */
   getGeometryName() {
     return this.geometryName_;
@@ -218,6 +220,8 @@ class Feature extends BaseObject {
    * {@link module:ol/Feature~Feature#setStyle} method.
    * @return {import("./style/Style.js").StyleLike|null|undefined} The feature style.
    * @api
+   * @ensures (result === undefined) === (this.style_ === undefined)
+   * @ensures (result === null) === (this.style_ === null)
    */
   getStyle() {
     return this.style_;
@@ -228,6 +232,7 @@ class Feature extends BaseObject {
    * @return {import("./style/Style.js").StyleFunction|undefined} Return a function
    * representing the current style of this feature.
    * @api
+   * @ensures (result === undefined) === (this.styleFunction_ === undefined)
    */
   getStyleFunction() {
     return this.styleFunction_;

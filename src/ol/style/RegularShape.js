@@ -18,6 +18,9 @@ import IconImage from './IconImage.js';
 import {shared as iconImageCache} from './IconImageCache.js';
 import ImageStyle from './Image.js';
 
+/** @import Stroke from './Stroke.js' */
+/** @import Fill from './Fill.js' */
+
 /**
  * Specify radius for regular polygons, or both radius and radius2 for stars.
  * @typedef {Object} Options
@@ -90,7 +93,7 @@ class RegularShape extends ImageStyle {
 
     /**
      * @private
-     * @type {import("./Fill.js").default|null}
+     * @type {Fill|null}
      */
     this.fill_ = options.fill !== undefined ? options.fill : null;
 
@@ -126,7 +129,7 @@ class RegularShape extends ImageStyle {
 
     /**
      * @private
-     * @type {import("./Stroke.js").default|null}
+     * @type {Stroke|null}
      */
     this.stroke_ = options.stroke !== undefined ? options.stroke : null;
 
@@ -206,6 +209,7 @@ class RegularShape extends ImageStyle {
    * Get the angle used in generating the shape.
    * @return {number} Shape's rotation in radians.
    * @api
+   * @ensures Object.is(result, this.angle_)
    */
   getAngle() {
     return this.angle_;
@@ -213,8 +217,9 @@ class RegularShape extends ImageStyle {
 
   /**
    * Get the fill style for the shape.
-   * @return {import("./Fill.js").default|null} Fill style.
+   * @return {Fill|null} Fill style.
    * @api
+   * @ensures (result === null) === (this.fill_ === null)
    */
   getFill() {
     return this.fill_;
@@ -290,6 +295,7 @@ class RegularShape extends ImageStyle {
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Pixel ratio.
    * @override
+   * @ensures Object.is(result, pixelRatio)
    */
   getPixelRatio(pixelRatio) {
     return pixelRatio;
@@ -316,6 +322,7 @@ class RegularShape extends ImageStyle {
    * @return {Array<number>} Origin.
    * @api
    * @override
+   * @ensures result.length === this.origin_.length
    */
   getOrigin() {
     return this.origin_;
@@ -325,6 +332,7 @@ class RegularShape extends ImageStyle {
    * Get the number of points for generating the shape.
    * @return {number} Number of points for stars and regular polygons.
    * @api
+   * @ensures Object.is(result, this.points_)
    */
   getPoints() {
     return this.points_;
@@ -334,6 +342,7 @@ class RegularShape extends ImageStyle {
    * Get the (primary) radius for the shape.
    * @return {number} Radius.
    * @api
+   * @ensures Object.is(result, this.radius)
    */
   getRadius() {
     return this.radius;
@@ -356,6 +365,7 @@ class RegularShape extends ImageStyle {
    * Get the secondary radius for the shape.
    * @return {number|undefined} Radius2.
    * @api
+   * @ensures Object.is(result, this.radius2_)
    */
   getRadius2() {
     return this.radius2_;
@@ -386,8 +396,9 @@ class RegularShape extends ImageStyle {
 
   /**
    * Get the stroke style for the shape.
-   * @return {import("./Stroke.js").default|null} Stroke style.
+   * @return {Stroke|null} Stroke style.
    * @api
+   * @ensures (result === null) === (this.stroke_ === null)
    */
   getStroke() {
     return this.stroke_;

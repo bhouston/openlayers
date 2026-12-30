@@ -137,6 +137,8 @@ function parseCommonSymbolProperties(style, builder, vertContext, prefix) {
  * @param {string|null} strokeWidth The stroke width expression; null if no stroke
  * @param {string|null} opacity The opacity expression; null if no stroke
  * @return {string} The final color expression, based on the distance field and given params
+ * @ensures implies(fillColor !== null && strokeColor === null, result.startsWith(fillColor))
+ * @ensures implies(fillColor === null && strokeColor === null, result.startsWith('vec4(0.)'))
  */
 function getColorFromDistanceField(
   distanceField,

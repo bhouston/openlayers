@@ -91,6 +91,7 @@ class PointerInteraction extends Interaction {
    * e.g. `2` when two fingers are used.
    * @return {number} The number of pointers.
    * @api
+   * @ensures result === this.targetPointers.length
    */
   getPointerCount() {
     return this.targetPointers.length;

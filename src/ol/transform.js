@@ -260,8 +260,10 @@ export function makeInverse(target, source) {
 
 /**
  * Returns the determinant of the given matrix.
- * @param {!Transform} mat Matrix.
+ * @param {Array<number>} mat Matrix.
  * @return {number} Determinant.
+ * @requires mat.length >= 4
+ * @ensures implies(mat[1] === 0 && mat[2] === 0, result === mat[0] * mat[3] || Number.isNaN(result))
  */
 export function determinant(mat) {
   return mat[0] * mat[3] - mat[1] * mat[2];
@@ -275,7 +277,7 @@ const matrixPrecision = [1e5, 1e5, 1e5, 1e5, 2, 2];
 /**
  * A matrix string version of the transform.  This can be used
  * for CSS transforms.
- * @param {!Transform} mat Matrix.
+ * @param {Array<number>} mat Matrix.
  * @return {string} The transform as a string.
  */
 export function toString(mat) {

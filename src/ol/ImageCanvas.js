@@ -50,6 +50,7 @@ class ImageCanvas extends ImageWrapper {
   /**
    * Get any error associated with asynchronous rendering.
    * @return {?Error} Any error that occurred during rendering.
+   * @ensures (result === null) === (this.error_ === null)
    */
   getError() {
     return this.error_;

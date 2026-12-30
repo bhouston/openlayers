@@ -87,6 +87,7 @@ class VectorImageLayer extends BaseVectorLayer {
 
   /**
    * @return {number} Ratio between rendered extent size and viewport extent size.
+   * @ensures Object.is(result, this.imageRatio_)
    */
   getImageRatio() {
     return this.imageRatio_;

@@ -161,8 +161,8 @@ const cache = {};
 let cacheSize = 0;
 
 /**
- * @param {Color} color A color that may or may not have an alpha channel.
- * @return {Color} The input color with an alpha channel.  If the input color has
+ * @param {Array<number>} color A color that may or may not have an alpha channel.
+ * @return {Array<number>} The input color with an alpha channel.  If the input color has
  * an alpha channel, the input color will be returned unchanged.  Otherwise, a new
  * array will be returned with the input color and an alpha channel of 1.
  */
@@ -181,6 +181,7 @@ export function withAlpha(color) {
 /**
  * @param {number} v Input value.
  * @return {number} Output value.
+ * @ensures implies(v <= 0, result <= 0) && implies(v === 0, result === 0)
  */
 function b1(v) {
   return v > 0.0031308 ? Math.pow(v, 1 / 2.4) * 269.025 - 14.025 : v * 3294.6;
@@ -189,6 +190,7 @@ function b1(v) {
 /**
  * @param {number} v Input value.
  * @return {number} Output value.
+ * @ensures implies(v === 4 / 29, result === 0)
  */
 function b2(v) {
   return v > 0.2068965 ? Math.pow(v, 3) : (v - 4 / 29) * (108 / 841);
@@ -197,6 +199,7 @@ function b2(v) {
 /**
  * @param {number} v Input value.
  * @return {number} Output value.
+ * @ensures implies(v <= 0, result <= 0) && implies(v === 0, result === 0)
  */
 function a1(v) {
   return v > 10.314724 ? Math.pow((v + 14.025) / 269.025, 2.4) : v / 3294.6;
@@ -205,14 +208,15 @@ function a1(v) {
 /**
  * @param {number} v Input value.
  * @return {number} Output value.
+ * @ensures implies(v === 0, result === 4 / 29)
  */
 function a2(v) {
   return v > 0.0088564 ? Math.pow(v, 1 / 3) : v / (108 / 841) + 4 / 29;
 }
 
 /**
- * @param {Color} color RGBA color.
- * @return {Color} LCHuv color with alpha.
+ * @param {Array<number>} color RGBA color.
+ * @return {Array<number>} LCHuv color with alpha.
  */
 export function rgbaToLcha(color) {
   const r = a1(color[0]);
@@ -231,8 +235,8 @@ export function rgbaToLcha(color) {
 }
 
 /**
- * @param {Color} color LCHuv color with alpha.
- * @return {Color} RGBA color.
+ * @param {Array<number>} color LCHuv color with alpha.
+ * @return {Array<number>} RGBA color.
  */
 export function lchaToRgba(color) {
   const l = (color[0] + 16) / 116;
@@ -302,7 +306,7 @@ export function asArray(color) {
 }
 
 /**
- * @param {Color} color Color.
+ * @param {Array<number>} color Color.
  * @return {string} String.
  */
 export function toString(color) {

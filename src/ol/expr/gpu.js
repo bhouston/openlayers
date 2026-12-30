@@ -36,6 +36,8 @@ function computeOperatorFunctionName(operator, context) {
  * Will return the number as a float with a dot separator, which is required by GLSL.
  * @param {number} v Numerical value.
  * @return {string} The value as string.
+ * @requires Number.isInteger(v) && Math.abs(v) <= Number.MAX_SAFE_INTEGER
+ * @ensures result.includes('.')
  */
 export function numberToGlsl(v) {
   const s = v.toString();
@@ -110,6 +112,7 @@ export function stringToGlsl(string) {
  * Get the uniform name given a variable name.
  * @param {string} variableName The variable name.
  * @return {string} The uniform name.
+ * @ensures result.startsWith('u_var_') && result.endsWith(variableName)
  */
 export function uniformNameForVariable(variableName) {
   return 'u_var_' + variableName;

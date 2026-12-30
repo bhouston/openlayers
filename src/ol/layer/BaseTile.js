@@ -110,6 +110,7 @@ class BaseTileLayer extends Layer {
   /**
    * @return {number|undefined} The suggested cache size
    * @protected
+   * @ensures Object.is(result, this.cacheSize_)
    */
   getCacheSize() {
     return this.cacheSize_;

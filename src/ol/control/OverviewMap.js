@@ -630,6 +630,7 @@ class OverviewMap extends Control {
    * Return `true` if the overview map is collapsible, `false` otherwise.
    * @return {boolean} True if the widget is collapsible.
    * @api
+   * @ensures result === this.collapsible_
    */
   getCollapsible() {
     return this.collapsible_;
@@ -673,6 +674,7 @@ class OverviewMap extends Control {
    * Determine if the overview map is collapsed.
    * @return {boolean} The overview map is collapsed.
    * @api
+   * @ensures result === this.collapsed_
    */
   getCollapsed() {
     return this.collapsed_;
@@ -682,6 +684,7 @@ class OverviewMap extends Control {
    * Return `true` if the overview map view can rotate, `false` otherwise.
    * @return {boolean} True if the control view can rotate.
    * @api
+   * @ensures result === this.rotateWithView_
    */
   getRotateWithView() {
     return this.rotateWithView_;

@@ -139,9 +139,10 @@ class Circle extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'Circle'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'Circle'
    */
   getType() {
     return 'Circle';

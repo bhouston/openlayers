@@ -389,8 +389,9 @@ class LayerGroup extends BaseLayer {
   }
 
   /**
-   * @return {import("../source/Source.js").State} Source state.
+   * @return {'ready'} Source state.
    * @override
+   * @ensures result === 'ready'
    */
   getSourceState() {
     return 'ready';

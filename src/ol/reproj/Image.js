@@ -188,6 +188,7 @@ class ReprojImage extends ImageWrapper {
   /**
    * @return {HTMLCanvasElement|OffscreenCanvas|null} Image.
    * @override
+   * @ensures (result === null) === (this.canvas_ === null)
    */
   getImage() {
     return this.canvas_;

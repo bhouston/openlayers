@@ -359,6 +359,7 @@ class WFS extends XMLFeature {
 
   /**
    * @return {Array<string>|string|undefined} featureType
+   * @ensures (result === undefined) === (this.featureType_ === undefined)
    */
   getFeatureType() {
     return this.featureType_;

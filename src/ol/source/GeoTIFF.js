@@ -595,6 +595,7 @@ class GeoTIFFSource extends DataTile {
    *   }
    * });
    * ```
+   * @ensures (result === null) === (this.error_ === null)
    */
   getError() {
     return this.error_;

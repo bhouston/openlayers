@@ -295,6 +295,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol size expression
+   * @ensures result === this.symbolSizeExpression_
    */
   getSymbolSizeExpression() {
     return this.symbolSizeExpression_;
@@ -326,6 +327,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol offset expression
+   * @ensures result === this.symbolOffsetExpression_
    */
   getSymbolOffsetExpression() {
     return this.symbolOffsetExpression_;
@@ -346,6 +348,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol color expression
+   * @ensures result === this.symbolColorExpression_
    */
   getSymbolColorExpression() {
     return this.symbolColorExpression_;
@@ -379,6 +382,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current fragment discard expression; null if none has been set
+   * @ensures result === this.fragmentDiscardExpression_
    */
   getFragmentDiscardExpression() {
     return this.fragmentDiscardExpression_;
@@ -400,6 +404,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current shape discard expression; null if none has been set
+   * @ensures result === this.shapeDiscardExpression_
    */
   getShapeDiscardExpression() {
     return this.shapeDiscardExpression_;
@@ -438,6 +443,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current stroke color expression
+   * @ensures result === this.strokeColorExpression_
    */
   getStrokeColorExpression() {
     return this.strokeColorExpression_;
@@ -505,6 +511,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current stroke pattern length expression.
+   * @ensures result === this.strokePatternLengthExpression_
    */
   getStrokePatternLengthExpression() {
     return this.strokePatternLengthExpression_;
@@ -522,6 +529,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current fill color expression
+   * @ensures result === this.fillColorExpression_
    */
   getFillColorExpression() {
     return this.fillColorExpression_;
@@ -541,6 +549,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current fill pattern size expression.
+   * @ensures result === this.fillPatternSizeExpression_
    */
   getFillPatternSizeExpression() {
     return this.fillPatternSizeExpression_;

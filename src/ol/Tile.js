@@ -86,7 +86,7 @@ class Tile extends EventTarget {
     options = options ? options : {};
 
     /**
-     * @type {import("./tilecoord.js").TileCoord}
+     * @type {Array<number>}
      */
     this.tileCoord = tileCoord;
 
@@ -149,8 +149,9 @@ class Tile extends EventTarget {
 
   /**
    * Get the tile coordinate for this tile.
-   * @return {import("./tilecoord.js").TileCoord} The tile coordinate.
+   * @return {Array<number>} The tile coordinate.
    * @api
+   * @ensures result.length === this.tileCoord.length
    */
   getTileCoord() {
     return this.tileCoord;

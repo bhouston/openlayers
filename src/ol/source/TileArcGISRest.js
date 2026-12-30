@@ -181,6 +181,7 @@ class TileArcGISRest extends TileImage {
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Tile pixel ratio.
    * @override
+   * @ensures implies(this.hidpi_, Object.is(result, pixelRatio)) && implies(!this.hidpi_, result === 1)
    */
   getTilePixelRatio(pixelRatio) {
     return this.hidpi_ ? pixelRatio : 1;

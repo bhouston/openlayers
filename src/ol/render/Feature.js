@@ -254,6 +254,7 @@ class RenderFeature {
    * is set when reading data from a remote source.
    * @return {number|string|undefined} Id.
    * @api
+   * @ensures (result === undefined) === (this.id_ === undefined)
    */
   getId() {
     return this.id_;
@@ -261,6 +262,7 @@ class RenderFeature {
 
   /**
    * @return {Array<number>} Flat coordinates.
+   * @ensures result.length === this.flatCoordinates_.length
    */
   getOrientedFlatCoordinates() {
     return this.flatCoordinates_;
@@ -314,6 +316,7 @@ class RenderFeature {
 
   /**
    * @return {number} Stride.
+   * @ensures Object.is(result, this.stride_)
    */
   getStride() {
     return this.stride_;
@@ -330,6 +333,7 @@ class RenderFeature {
    * Get the type of this feature's geometry.
    * @return {Type} Geometry type.
    * @api
+   * @ensures result === this.type_
    */
   getType() {
     return this.type_;
@@ -396,6 +400,7 @@ class RenderFeature {
 
   /**
    * @return {Array<number>|null} Ends.
+   * @ensures (result === null) === (this.ends_ === null)
    */
   getEnds() {
     return this.ends_;

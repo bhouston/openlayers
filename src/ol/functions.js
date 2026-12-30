@@ -8,6 +8,7 @@ import {isThenable} from './util.js';
 /**
  * Always returns true.
  * @return {boolean} true.
+ * @ensures result === true
  */
 export function TRUE() {
   return true;
@@ -16,6 +17,7 @@ export function TRUE() {
 /**
  * Always returns false.
  * @return {boolean} false.
+ * @ensures result === false
  */
 export function FALSE() {
   return false;

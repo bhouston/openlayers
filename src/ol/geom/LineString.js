@@ -270,9 +270,10 @@ class LineString extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'LineString'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'LineString'
    */
   getType() {
     return 'LineString';

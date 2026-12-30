@@ -70,7 +70,7 @@ class IconImage extends EventTarget {
 
     /**
      * @private
-     * @type {import("../size.js").Size|null}
+     * @type {Array<number>|null}
      */
     this.size_ =
       image && image.width && image.height ? [image.width, image.height] : null;
@@ -235,7 +235,8 @@ class IconImage extends EventTarget {
 
   /**
    * Get the size of the icon (in pixels).
-   * @return {import("../size.js").Size|null} Image size.
+   * @return {Array<number>|null} Image size.
+   * @ensures (result === null) === (this.size_ === null)
    */
   getSize() {
     return this.size_;
@@ -243,6 +244,7 @@ class IconImage extends EventTarget {
 
   /**
    * @return {string|undefined} Image src.
+   * @ensures result === this.src_
    */
   getSrc() {
     return this.src_;

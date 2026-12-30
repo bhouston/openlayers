@@ -26,8 +26,9 @@ class XMLFeature extends FeatureFormat {
   }
 
   /**
-   * @return {import("./Feature.js").Type} Format.
+   * @return {'xml'} Format.
    * @override
+   * @ensures result === 'xml'
    */
   getType() {
     return 'xml';

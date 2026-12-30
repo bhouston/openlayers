@@ -74,7 +74,7 @@ class UrlTile extends TileSource {
 
     /**
      * @protected
-     * @type {!Array<string>|null}
+     * @type {Array<string>|null}
      */
     this.urls = null;
 
@@ -118,8 +118,9 @@ class UrlTile extends TileSource {
    * Return the URLs used for this source.
    * When a tileUrlFunction is used instead of url or urls,
    * null will be returned.
-   * @return {!Array<string>|null} URLs.
+   * @return {Array<string>|null} URLs.
    * @api
+   * @ensures (result === null) === (this.urls === null)
    */
   getUrls() {
     return this.urls;

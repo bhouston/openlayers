@@ -18,8 +18,9 @@ class TextFeature extends FeatureFormat {
   }
 
   /**
-   * @return {import("./Feature.js").Type} Format.
+   * @return {'text'} Format.
    * @override
+   * @ensures result === 'text'
    */
   getType() {
     return 'text';

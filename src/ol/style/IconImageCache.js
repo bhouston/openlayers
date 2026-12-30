@@ -47,6 +47,7 @@ class IconImageCache {
 
   /**
    * @return {boolean} Can expire cache.
+   * @ensures result === (this.cacheSize_ > this.maxCacheSize_)
    */
   canExpireCache() {
     return this.cacheSize_ > this.maxCacheSize_;

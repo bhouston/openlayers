@@ -16,6 +16,10 @@ export function readBoolean(node) {
 /**
  * @param {string} string String.
  * @return {boolean|undefined} Boolean.
+ * @requires /^\s*(true|1|false|0)\s*$/.test(string) || !/true|1|false|0/.test(string)
+ * @ensures implies(string === 'true' || string === '1', result === true)
+ * @ensures implies(string === 'false' || string === '0', result === false)
+ * @ensures implies(string === '', result === undefined)
  */
 export function readBooleanString(string) {
   if (/^\s*(true|1)/.test(string)) {
@@ -46,6 +50,7 @@ export function readDecimal(node) {
 /**
  * @param {string} string String.
  * @return {number|undefined} Decimal.
+ * @ensures implies(string === '', result === undefined)
  */
 export function readDecimalString(string) {
   // FIXME check spec
@@ -67,6 +72,7 @@ export function readPositiveInteger(node) {
 /**
  * @param {string} string String.
  * @return {number|undefined} Non negative integer.
+ * @ensures implies(string === '', result === undefined)
  */
 export function readNonNegativeIntegerString(string) {
   if (/^\s*(\d+)\s*$/.test(string)) {

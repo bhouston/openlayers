@@ -45,6 +45,9 @@ export const Uniforms = {
  * have a depth trending towards 0
  * @param {number} z A zoom level.
  * @return {number} A depth value.
+ * @requires z >= 0
+ * @ensures !(result < 0)
+ * @ensures implies(z === 0, result === 0.5)
  */
 function depthForZ(z) {
   return 1 / (z + 2);

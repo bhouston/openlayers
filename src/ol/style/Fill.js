@@ -60,6 +60,7 @@ class Fill {
    * Get the fill color.
    * @return {import("../color.js").Color|import("../colorlike.js").ColorLike|import('../colorlike.js').PatternDescriptor|null} Color.
    * @api
+   * @ensures (result === null) === (this.color_ === null)
    */
   getColor() {
     return this.color_;

@@ -10,6 +10,8 @@ import Interaction from './Interaction.js';
 /**
  * @param {number} number A number.
  * @return {number} A number with at most 5 decimal places.
+ * @requires Math.abs(number) <= 1e9
+ * @ensures implies(number === 0, result === 0)
  */
 function to5(number) {
   return toFixed(number, 5);
@@ -167,6 +169,8 @@ class Link extends Interaction {
    * @private
    * @param {string} name A parameter name.
    * @return {string} A name with the prefix applied.
+   * @ensures implies(this.prefix_ === '', result === name)
+   * @ensures result.endsWith(name)
    */
   getParamName_(name) {
     if (!this.prefix_) {

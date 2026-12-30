@@ -50,6 +50,8 @@ export function defaultOrder(feature1, feature2) {
  * @param {number} resolution Resolution.
  * @param {number} pixelRatio Pixel ratio.
  * @return {number} Squared pixel tolerance.
+ * @requires resolution >= 0 && pixelRatio > 0
+ * @ensures !(result < 0)
  */
 export function getSquaredTolerance(resolution, pixelRatio) {
   const tolerance = getTolerance(resolution, pixelRatio);
@@ -60,6 +62,8 @@ export function getSquaredTolerance(resolution, pixelRatio) {
  * @param {number} resolution Resolution.
  * @param {number} pixelRatio Pixel ratio.
  * @return {number} Pixel tolerance.
+ * @requires resolution >= 0 && pixelRatio > 0
+ * @ensures !(result < 0)
  */
 export function getTolerance(resolution, pixelRatio) {
   return (SIMPLIFY_TOLERANCE * resolution) / pixelRatio;

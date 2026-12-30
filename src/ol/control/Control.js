@@ -6,6 +6,8 @@ import BaseObject from '../Object.js';
 import {listen, unlistenByKey} from '../events.js';
 import {VOID} from '../functions.js';
 
+/** @import {default as OLMap} from '../Map.js' */
+
 /**
  * @typedef {Object} Options
  * @property {HTMLElement} [element] The element is the control's
@@ -68,7 +70,7 @@ class Control extends BaseObject {
 
     /**
      * @private
-     * @type {import("../Map.js").default|null}
+     * @type {OLMap|null}
      */
     this.map_ = null;
 
@@ -98,8 +100,9 @@ class Control extends BaseObject {
 
   /**
    * Get the map associated with this control.
-   * @return {import("../Map.js").default|null} Map.
+   * @return {OLMap|null} Map.
    * @api
+   * @ensures (result === null) === (this.map_ === null)
    */
   getMap() {
     return this.map_;

@@ -111,6 +111,7 @@ class PriorityQueue {
 
   /**
    * @return {number} Count.
+   * @ensures result === this.elements_.length
    */
   getCount() {
     return this.elements_.length;
@@ -118,9 +119,11 @@ class PriorityQueue {
 
   /**
    * Gets the index of the left child of the node at the given index.
-   * @param {number} index The index of the node to get the left child for.
-   * @return {number} The index of the left child.
+   * @param {int} index The index of the node to get the left child for.
+   * @return {int} The index of the left child.
    * @private
+   * @requires 0 <= index && index <= 1000000000
+   * @ensures result > index && (result - 1) % 2 === 0
    */
   getLeftChildIndex_(index) {
     return index * 2 + 1;
@@ -128,9 +131,11 @@ class PriorityQueue {
 
   /**
    * Gets the index of the right child of the node at the given index.
-   * @param {number} index The index of the node to get the right child for.
-   * @return {number} The index of the right child.
+   * @param {int} index The index of the node to get the right child for.
+   * @return {int} The index of the right child.
    * @private
+   * @requires 0 <= index && index <= 1000000000
+   * @ensures result > index && result % 2 === 0
    */
   getRightChildIndex_(index) {
     return index * 2 + 2;
@@ -138,9 +143,11 @@ class PriorityQueue {
 
   /**
    * Gets the index of the parent of the node at the given index.
-   * @param {number} index The index of the node to get the parent for.
-   * @return {number} The index of the parent.
+   * @param {int} index The index of the node to get the parent for.
+   * @return {int} The index of the parent.
    * @private
+   * @requires 0 < index && index <= 1000000000
+   * @ensures 0 <= result && result < index && (index === result * 2 + 1 || index === result * 2 + 2)
    */
   getParentIndex_(index) {
     return (index - 1) >> 1;
@@ -159,6 +166,7 @@ class PriorityQueue {
 
   /**
    * @return {boolean} Is empty.
+   * @ensures result === (this.elements_.length === 0)
    */
   isEmpty() {
     return this.elements_.length === 0;

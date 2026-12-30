@@ -4,10 +4,14 @@
 
 /**
  * @param {Array<number>} flatCoordinates Flat coordinates.
- * @param {number} offset Offset.
- * @param {number} end End.
- * @param {number} stride Stride.
+ * @param {int} offset Offset.
+ * @param {int} end End.
+ * @param {int} stride Stride.
  * @return {number} Area.
+ * @requires stride >= 2 && stride <= 4
+ * @requires 0 <= offset && 0 <= end && end <= flatCoordinates.length && offset <= end - stride
+ * @requires (end - offset) % stride === 0
+ * @ensures implies(flatCoordinates.every((value) => value === 0), result === 0)
  */
 export function linearRing(flatCoordinates, offset, end, stride) {
   let twiceArea = 0;
@@ -15,6 +19,11 @@ export function linearRing(flatCoordinates, offset, end, stride) {
   const y0 = flatCoordinates[end - stride + 1];
   let dx1 = 0;
   let dy1 = 0;
+  /**
+   * @invariant 0 <= offset && offset <= end && (end - offset) % stride === 0
+   * @invariant implies(flatCoordinates.every((value) => value === 0), twiceArea === 0 && dx1 === 0 && dy1 === 0)
+   * @decreases end - offset
+   */
   for (; offset < end; offset += stride) {
     const dx2 = flatCoordinates[offset] - x0;
     const dy2 = flatCoordinates[offset + 1] - y0;

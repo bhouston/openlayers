@@ -100,6 +100,7 @@ class WebGLArrayBuffer {
 
   /**
    * @return {number} Buffer type.
+   * @ensures Object.is(result, this.type_)
    */
   getType() {
     return this.type_;
@@ -108,6 +109,7 @@ class WebGLArrayBuffer {
   /**
    * Will return null if the buffer was not initialized
    * @return {Float32Array|Uint32Array|null} Array.
+   * @ensures (result === null) === (this.array_ === null)
    */
   getArray() {
     return this.array_;
@@ -126,6 +128,7 @@ class WebGLArrayBuffer {
 
   /**
    * @return {number} Usage.
+   * @ensures Object.is(result, this.usage_)
    */
   getUsage() {
     return this.usage_;

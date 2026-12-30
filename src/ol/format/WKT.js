@@ -117,6 +117,7 @@ class Lexer {
    * @param {string} c Character.
    * @return {boolean} Whether the character is alphabetic.
    * @private
+   * @ensures implies(c === 'a' || c === 'Z', result) && implies(c === '' || c === '(' || c === ' ', !result)
    */
   isAlpha_(c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -128,6 +129,7 @@ class Lexer {
    *     contains a dot, i.e. is a decimal number.
    * @return {boolean} Whether the character is numeric.
    * @private
+   * @ensures implies(c === '.', result === (decimal !== true)) && implies(c === '0' || c === '9', result) && implies(c === '' || c === '-' || c === 'e', !result)
    */
   isNumeric_(c, decimal) {
     decimal = decimal !== undefined ? decimal : false;
@@ -138,6 +140,7 @@ class Lexer {
    * @param {string} c Character.
    * @return {boolean} Whether the character is whitespace.
    * @private
+   * @ensures result === (c === ' ' || c === '\t' || c === '\r' || c === '\n')
    */
   isWhiteSpace_(c) {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';

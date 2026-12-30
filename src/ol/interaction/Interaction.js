@@ -5,6 +5,8 @@ import BaseObject from '../Object.js';
 import {easeOut, linear} from '../easing.js';
 import InteractionProperty from './Property.js';
 
+/** @import {default as OLMap} from '../Map.js' */
+
 /***
  * @template Return
  * @typedef {import("../Observable.js").OnSignature<import("../Observable.js").EventTypes, import("../events/Event.js").default, Return> &
@@ -66,7 +68,7 @@ class Interaction extends BaseObject {
 
     /**
      * @private
-     * @type {import("../Map.js").default|null}
+     * @type {OLMap|null}
      */
     this.map_ = null;
 
@@ -85,8 +87,9 @@ class Interaction extends BaseObject {
 
   /**
    * Get the map associated with this interaction.
-   * @return {import("../Map.js").default|null} Map.
+   * @return {OLMap|null} Map.
    * @api
+   * @ensures (result === null) === (this.map_ === null)
    */
   getMap() {
     return this.map_;
@@ -116,7 +119,8 @@ class Interaction extends BaseObject {
    * Remove the interaction from its current map and attach it to the new map.
    * Subclasses may set up event handlers to get notified about changes to
    * the map here.
-   * @param {import("../Map.js").default|null} map Map.
+   * @param {OLMap|null} map Map.
+   * @ensures (this.map_ === null) === (map === null)
    */
   setMap(map) {
     this.map_ = map;

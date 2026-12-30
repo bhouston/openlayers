@@ -20,8 +20,9 @@ class JSONFeature extends FeatureFormat {
   }
 
   /**
-   * @return {import("./Feature.js").Type} Format.
+   * @return {'json'} Format.
    * @override
+   * @ensures result === 'json'
    */
   getType() {
     return 'json';

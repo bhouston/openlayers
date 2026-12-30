@@ -1174,6 +1174,7 @@ class Graticule extends VectorLayer {
    * Get the list of meridians.  Meridians are lines of equal longitude.
    * @return {Array<LineString>} The meridians.
    * @api
+   * @ensures result.length === this.meridians_.length
    */
   getMeridians() {
     return this.meridians_;
@@ -1246,6 +1247,7 @@ class Graticule extends VectorLayer {
    * Get the list of parallels.  Parallels are lines of equal latitude.
    * @return {Array<LineString>} The parallels.
    * @api
+   * @ensures result.length === this.parallels_.length
    */
   getParallels() {
     return this.parallels_;

@@ -74,7 +74,7 @@ class ImageStyle {
 
     /**
      * @private
-     * @type {import("../size.js").Size}
+     * @type {Array<number>}
      */
     this.scaleArray_ = toSize(options.scale);
 
@@ -134,6 +134,7 @@ class ImageStyle {
    * Get the symbolizer opacity.
    * @return {number} Opacity.
    * @api
+   * @ensures Object.is(result, this.opacity_)
    */
   getOpacity() {
     return this.opacity_;
@@ -143,6 +144,7 @@ class ImageStyle {
    * Determine whether the symbolizer rotates with the map.
    * @return {boolean} Rotate with map.
    * @api
+   * @ensures result === this.rotateWithView_
    */
   getRotateWithView() {
     return this.rotateWithView_;
@@ -152,6 +154,7 @@ class ImageStyle {
    * Get the symoblizer rotation.
    * @return {number} Rotation.
    * @api
+   * @ensures Object.is(result, this.rotation_)
    */
   getRotation() {
     return this.rotation_;
@@ -168,7 +171,8 @@ class ImageStyle {
 
   /**
    * Get the symbolizer scale array.
-   * @return {import("../size.js").Size} Scale array.
+   * @return {Array<number>} Scale array.
+   * @ensures result.length === this.scaleArray_.length
    */
   getScaleArray() {
     return this.scaleArray_;
@@ -178,6 +182,7 @@ class ImageStyle {
    * Get the displacement of the shape
    * @return {Array<number>} Shape's center displacement
    * @api
+   * @ensures result.length === this.displacement_.length
    */
   getDisplacement() {
     return this.displacement_;
@@ -187,6 +192,7 @@ class ImageStyle {
    * Get the declutter mode of the shape
    * @return {import("./Style.js").DeclutterMode|undefined} Shape's declutter mode
    * @api
+   * @ensures (result === undefined) === (this.declutterMode_ === undefined)
    */
   getDeclutterMode() {
     return this.declutterMode_;
@@ -197,6 +203,7 @@ class ImageStyle {
    * hidden by decluttering.
    * @return {boolean|undefined} Optional setting.
    * @api
+   * @ensures (result === undefined) === (this.optional_ === undefined)
    */
   getOptional() {
     return this.optional_;
@@ -217,6 +224,7 @@ class ImageStyle {
    * Get the placement.
    * @return {ImageStylePlacement} Placement.
    * @api
+   * @ensures result === this.placement_
    */
   getPlacement() {
     return this.placement_;
@@ -227,6 +235,7 @@ class ImageStyle {
    *
    * @param {ImageStylePlacement} placement Placement.
    * @api
+   * @ensures this.placement_ === placement
    */
   setPlacement(placement) {
     this.placement_ = placement;
@@ -236,6 +245,7 @@ class ImageStyle {
    * Get the repeat interval.
    * @return {number|undefined} Repeat interval in pixels.
    * @api
+   * @ensures Object.is(result, this.repeat_)
    */
   getRepeat() {
     return this.repeat_;
@@ -245,6 +255,7 @@ class ImageStyle {
    * Set the repeat interval.
    * @param {number|undefined} [repeat] Repeat interval in pixels.
    * @api
+   * @ensures Object.is(this.repeat_, repeat)
    */
   setRepeat(repeat) {
     this.repeat_ = repeat;
@@ -282,6 +293,7 @@ class ImageStyle {
    * Get the image pixel ratio.
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Pixel ratio.
+   * @ensures result === 1
    */
   getPixelRatio(pixelRatio) {
     return 1;
@@ -336,6 +348,7 @@ class ImageStyle {
    *
    * @param {number} opacity Opacity.
    * @api
+   * @ensures Object.is(this.opacity_, opacity)
    */
   setOpacity(opacity) {
     this.opacity_ = opacity;
@@ -346,6 +359,7 @@ class ImageStyle {
    *
    * @param {boolean} rotateWithView Rotate with map.
    * @api
+   * @ensures this.rotateWithView_ === rotateWithView
    */
   setRotateWithView(rotateWithView) {
     this.rotateWithView_ = rotateWithView;
@@ -356,6 +370,7 @@ class ImageStyle {
    *
    * @param {number} rotation Rotation.
    * @api
+   * @ensures Object.is(this.rotation_, rotation)
    */
   setRotation(rotation) {
     this.rotation_ = rotation;

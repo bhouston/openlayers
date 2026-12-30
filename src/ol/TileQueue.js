@@ -70,6 +70,7 @@ class TileQueue extends PriorityQueue {
 
   /**
    * @return {number} Number of tiles loading.
+   * @ensures Object.is(result, this.tilesLoading_)
    */
   getTilesLoading() {
     return this.tilesLoading_;

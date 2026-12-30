@@ -1819,6 +1819,8 @@ const MIN_TILE_SIZE = 64;
  * @param {string} levelPath The level group path (empty for the group root).
  * @param {string} name The array name.
  * @return {string} The path, relative to the group.
+ * @ensures result.endsWith(name)
+ * @ensures implies(levelPath === '', result === name)
  */
 function arrayPathOf(levelPath, name) {
   return levelPath ? `${levelPath}/${name}` : name;
@@ -1889,14 +1891,20 @@ function getShardInfo(arrayMeta, row, col) {
  * the shard size, is at most MAX_TILE_SIZE, and is at least MIN_TILE_SIZE.
  * Aligning with inner chunk boundaries avoids fetching the same inner chunk
  * data for adjacent tiles.
- * @param {number} shardSize The shard size in pixels along one dimension.
- * @param {number} innerChunkSize The inner chunk size in pixels along one dimension.
+ * @param {int} shardSize The shard size in pixels along one dimension.
+ * @param {int} innerChunkSize The inner chunk size in pixels along one dimension.
  * @return {number} The tile size.
+ * @requires shardSize >= 1 && innerChunkSize >= 1
+ * @ensures 64 <= result && result <= 512
  */
 function getTileSizeForShard(shardSize, innerChunkSize) {
   if (innerChunkSize > MAX_TILE_SIZE) {
     // Use the largest divisor of the inner chunk size that fits, so that a
     // whole number of tiles covers each inner chunk.
+    /**
+     * @invariant 63 <= size && size <= 512
+     * @decreases size
+     */
     for (let size = MAX_TILE_SIZE; size >= MIN_TILE_SIZE; --size) {
       if (innerChunkSize % size === 0) {
         return size;
@@ -1907,6 +1915,10 @@ function getTileSizeForShard(shardSize, innerChunkSize) {
   // Find the largest multiple of innerChunkSize that divides shardSize
   // and is within [MIN_TILE_SIZE, MAX_TILE_SIZE].
   const maxChunks = Math.floor(MAX_TILE_SIZE / innerChunkSize);
+  /**
+   * @invariant 0 <= n && n <= maxChunks && n * innerChunkSize <= 512
+   * @decreases n
+   */
   for (let n = maxChunks; n >= 1; --n) {
     const candidate = n * innerChunkSize;
     if (candidate >= MIN_TILE_SIZE && shardSize % candidate === 0) {
@@ -2180,9 +2192,11 @@ const MAX_CHUNK_TILE_SIZE = 2048;
  * Compute a tile size for an unsharded array along one dimension: a multiple
  * of the chunk size when chunks are small, or (a cap of) the chunk size
  * itself when chunks are large.
- * @param {number} chunkSize The chunk size in pixels along one dimension.
- * @param {number} arraySize The array size in pixels along the same dimension.
+ * @param {int} chunkSize The chunk size in pixels along one dimension.
+ * @param {int} arraySize The array size in pixels along the same dimension.
  * @return {number} The tile size.
+ * @requires chunkSize >= 1 && arraySize >= 1
+ * @ensures !(result < 64)
  */
 function getTileSizeForChunk(chunkSize, arraySize) {
   let size;
@@ -2198,6 +2212,8 @@ function getTileSizeForChunk(chunkSize, arraySize) {
  * Parse a Zarr fill value (which may be encoded as a string like "NaN").
  * @param {number|string|null|undefined} value The raw fill value.
  * @return {number|undefined} The fill value as a number, or undefined.
+ * @ensures (result === undefined) === (value === null || value === undefined)
+ * @ensures implies(typeof value === 'number', Object.is(result, value))
  */
 function parseFillValue(value) {
   if (typeof value === 'number') {

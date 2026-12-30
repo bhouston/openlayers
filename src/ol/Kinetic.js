@@ -110,6 +110,7 @@ class Kinetic {
 
   /**
    * @return {number} Total distance travelled (pixels).
+   * @ensures implies(this.initialVelocity_ === this.minVelocity_ && this.decay_ !== 0, result === 0 || Number.isNaN(result))
    */
   getDistance() {
     return (this.minVelocity_ - this.initialVelocity_) / this.decay_;
@@ -117,6 +118,7 @@ class Kinetic {
 
   /**
    * @return {number} Angle of the kinetic panning animation (radians).
+   * @ensures result === this.angle_ || Number.isNaN(this.angle_)
    */
   getAngle() {
     return this.angle_;

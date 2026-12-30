@@ -28,6 +28,8 @@ export function colorEncodeIdAndPack(id, array) {
  * Note: the expected range for each component is 0 to 1 with 256 steps.
  * @param {Array<number>} color Color array containing the encoded id; color components are in the range 0 to 1
  * @return {number} Decoded id
+ * @requires color.length >= 4
+ * @ensures implies(color[0] === 0 && color[1] === 0 && color[2] === 0 && color[3] === 0, result === 0)
  */
 export function colorDecodeId(color) {
   let id = 0;

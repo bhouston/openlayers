@@ -924,6 +924,8 @@ class OLMap extends BaseObject {
    * map has no target.
    * @return {HTMLElement|null|undefined} The element that the map is rendered in.
    * @api
+   * @ensures (result === undefined) === (this.targetElement_ === undefined)
+   * @ensures (result === null) === (this.targetElement_ === null)
    */
   getTargetElement() {
     return this.targetElement_;
@@ -1130,6 +1132,7 @@ class OLMap extends BaseObject {
    * Get the pixel ratio of the rendered map.
    * @return {number} Pixel ratio.
    * @api
+   * @ensures Object.is(result, this.pixelRatio_)
    */
   getPixelRatio() {
     return this.pixelRatio_;
@@ -1151,6 +1154,7 @@ class OLMap extends BaseObject {
   /**
    * Get the map renderer.
    * @return {import("./renderer/Map.js").default|null} Renderer
+   * @ensures (result === null) === (this.renderer_ === null)
    */
   getRenderer() {
     return this.renderer_;
@@ -1183,6 +1187,7 @@ class OLMap extends BaseObject {
    * Get the element that serves as the map viewport.
    * @return {HTMLElement|undefined} Viewport.
    * @api
+   * @ensures (result === undefined) === (this.viewport_ === undefined)
    */
   getViewport() {
     return this.viewport_;
@@ -1194,6 +1199,7 @@ class OLMap extends BaseObject {
    * so clicks and gestures on an overlay will trigger {@link module:ol/MapBrowserEvent~MapBrowserEvent}
    * events.
    * @return {HTMLElement|undefined} The map's overlay container.
+   * @ensures (result === undefined) === (this.overlayContainer_ === undefined)
    */
   getOverlayContainer() {
     return this.overlayContainer_;
@@ -1205,6 +1211,7 @@ class OLMap extends BaseObject {
    * touchstart events through to the map, so clicks and gestures on an overlay
    * don't trigger any {@link module:ol/MapBrowserEvent~MapBrowserEvent}.
    * @return {HTMLElement|undefined} The map's overlay container that stops events.
+   * @ensures (result === undefined) === (this.overlayContainerStopEvent_ === undefined)
    */
   getOverlayContainerStopEvent() {
     return this.overlayContainerStopEvent_;
@@ -1667,6 +1674,7 @@ class OLMap extends BaseObject {
 
   /**
    * @return {boolean} Is rendered.
+   * @ensures result === (this.frameState_ !== null)
    */
   isRendered() {
     return !!this.frameState_;

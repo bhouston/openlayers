@@ -7,6 +7,10 @@ import CircleStyle from './Circle.js';
 import Fill from './Fill.js';
 import Stroke from './Stroke.js';
 
+/** @import Text from './Text.js' */
+/** @import Image from './Image.js' */
+/** @import Geometry from '../geom/Geometry.js' */
+
 /**
  * Defines how symbols and text are decluttered on layers ith `declutter` set to `true`
  * **declutter**: Overlapping symbols and text are decluttered.
@@ -168,7 +172,7 @@ class Style {
 
     /**
      * @private
-     * @type {string|import("../geom/Geometry.js").default|GeometryFunction|null}
+     * @type {string|Geometry|GeometryFunction|null}
      */
     this.geometry_ = null;
 
@@ -184,13 +188,13 @@ class Style {
 
     /**
      * @private
-     * @type {import("./Fill.js").default|null}
+     * @type {Fill|null}
      */
     this.fill_ = options.fill !== undefined ? options.fill : null;
 
     /**
      * @private
-     * @type {import("./Image.js").default|null}
+     * @type {Image|null}
      */
     this.image_ = options.image !== undefined ? options.image : null;
 
@@ -211,13 +215,13 @@ class Style {
 
     /**
      * @private
-     * @type {import("./Stroke.js").default|null}
+     * @type {Stroke|null}
      */
     this.stroke_ = options.stroke !== undefined ? options.stroke : null;
 
     /**
      * @private
-     * @type {import("./Text.js").default|null}
+     * @type {Text|null}
      */
     this.text_ = options.text !== undefined ? options.text : null;
 
@@ -256,6 +260,7 @@ class Style {
    * {@link #setRenderer} or the `renderer` constructor option.
    * @return {RenderFunction|null} Custom renderer function.
    * @api
+   * @ensures (result === null) === (this.renderer_ === null)
    */
   getRenderer() {
     return this.renderer_;
@@ -266,6 +271,7 @@ class Style {
    * and `image` options of the style will be ignored.
    * @param {RenderFunction|null} renderer Custom renderer function.
    * @api
+   * @ensures (this.renderer_ === null) === (renderer === null)
    */
   setRenderer(renderer) {
     this.renderer_ = renderer;
@@ -276,6 +282,7 @@ class Style {
    * in hit detection.
    * @param {RenderFunction|null} renderer Custom renderer function.
    * @api
+   * @ensures (this.hitDetectionRenderer_ === null) === (renderer === null)
    */
   setHitDetectionRenderer(renderer) {
     this.hitDetectionRenderer_ = renderer;
@@ -286,6 +293,7 @@ class Style {
    * {@link #setHitDetectionRenderer} or the `hitDetectionRenderer` constructor option.
    * @return {RenderFunction|null} Custom renderer function.
    * @api
+   * @ensures (result === null) === (this.hitDetectionRenderer_ === null)
    */
   getHitDetectionRenderer() {
     return this.hitDetectionRenderer_;
@@ -293,10 +301,11 @@ class Style {
 
   /**
    * Get the geometry to be rendered.
-   * @return {string|import("../geom/Geometry.js").default|GeometryFunction|null}
+   * @return {string|Geometry|GeometryFunction|null}
    * Feature property or geometry or function that returns the geometry that will
    * be rendered with this style.
    * @api
+   * @ensures (result === null) === (this.geometry_ === null)
    */
   getGeometry() {
     return this.geometry_;
@@ -314,8 +323,9 @@ class Style {
 
   /**
    * Get the fill style.
-   * @return {import("./Fill.js").default|null} Fill style.
+   * @return {Fill|null} Fill style.
    * @api
+   * @ensures (result === null) === (this.fill_ === null)
    */
   getFill() {
     return this.fill_;
@@ -323,8 +333,9 @@ class Style {
 
   /**
    * Set the fill style.
-   * @param {import("./Fill.js").default|null} fill Fill style.
+   * @param {Fill|null} fill Fill style.
    * @api
+   * @ensures (this.fill_ === null) === (fill === null)
    */
   setFill(fill) {
     this.fill_ = fill;
@@ -332,8 +343,9 @@ class Style {
 
   /**
    * Get the image style.
-   * @return {import("./Image.js").default|null} Image style.
+   * @return {Image|null} Image style.
    * @api
+   * @ensures (result === null) === (this.image_ === null)
    */
   getImage() {
     return this.image_;
@@ -350,8 +362,9 @@ class Style {
 
   /**
    * Get the stroke style.
-   * @return {import("./Stroke.js").default|null} Stroke style.
+   * @return {Stroke|null} Stroke style.
    * @api
+   * @ensures (result === null) === (this.stroke_ === null)
    */
   getStroke() {
     return this.stroke_;
@@ -359,8 +372,9 @@ class Style {
 
   /**
    * Set the stroke style.
-   * @param {import("./Stroke.js").default|null} stroke Stroke style.
+   * @param {Stroke|null} stroke Stroke style.
    * @api
+   * @ensures (this.stroke_ === null) === (stroke === null)
    */
   setStroke(stroke) {
     this.stroke_ = stroke;
@@ -368,8 +382,9 @@ class Style {
 
   /**
    * Get the text style.
-   * @return {import("./Text.js").default|null} Text style.
+   * @return {Text|null} Text style.
    * @api
+   * @ensures (result === null) === (this.text_ === null)
    */
   getText() {
     return this.text_;
@@ -377,8 +392,9 @@ class Style {
 
   /**
    * Set the text style.
-   * @param {import("./Text.js").default|null} text Text style.
+   * @param {Text|null} text Text style.
    * @api
+   * @ensures (this.text_ === null) === (text === null)
    */
   setText(text) {
     this.text_ = text;
@@ -388,6 +404,7 @@ class Style {
    * Get the z-index for the style.
    * @return {number|undefined} ZIndex.
    * @api
+   * @ensures Object.is(result, this.zIndex_)
    */
   getZIndex() {
     return this.zIndex_;
@@ -425,6 +442,7 @@ class Style {
    *
    * @param {number|undefined} zIndex ZIndex.
    * @api
+   * @ensures Object.is(this.zIndex_, zIndex)
    */
   setZIndex(zIndex) {
     this.zIndex_ = zIndex;

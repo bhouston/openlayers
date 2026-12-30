@@ -212,6 +212,7 @@ class MultiLineString extends SimpleGeometry {
 
   /**
    * @return {Array<number>} Ends.
+   * @ensures result.length === this.ends_.length
    */
   getEnds() {
     return this.ends_;
@@ -332,9 +333,10 @@ class MultiLineString extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'MultiLineString'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'MultiLineString'
    */
   getType() {
     return 'MultiLineString';

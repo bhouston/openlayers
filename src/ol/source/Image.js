@@ -193,6 +193,7 @@ class ImageSource extends Source {
   /**
    * @return {Array<number>|null} Resolutions.
    * @override
+   * @ensures (result === null) === (this.resolutions_ === null)
    */
   getResolutions() {
     return this.resolutions_;

@@ -147,6 +147,7 @@ class TileImage extends UrlTile {
 
   /**
    * @return {number} Gutter.
+   * @ensures result === 0
    */
   getGutter() {
     return 0;

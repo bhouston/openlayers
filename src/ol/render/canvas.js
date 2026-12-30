@@ -214,6 +214,7 @@ const genericFontFamilies = new Set([
  * @param {string} weight Css font-weight
  * @param {string} family Css font-family
  * @return {string} Font key.
+ * @ensures result.includes(' 16px ')
  */
 function getFontKey(style, weight, family) {
   return `${style} ${weight} 16px "${family}"`;
