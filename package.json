@@ -29,7 +29,9 @@
     "typecheck": "tsc --pretty",
     "typecheck-libcheck": "npm run transpile && npm run generate-types && tsc --project test/typescript/tsconfig.json",
     "apidoc-debug": "shx rm -rf build/apidoc && node --inspect-brk=9229 ./node_modules/jsdoc/jsdoc.js --readme config/jsdoc/api/index.md --configure config/jsdoc/api/conf.json --package package.json --destination build/apidoc",
-    "apidoc": "shx rm -rf build/apidoc && jsdoc --readme config/jsdoc/api/index.md --configure config/jsdoc/api/conf.json --package package.json --destination build/apidoc"
+    "apidoc": "shx rm -rf build/apidoc && jsdoc --readme config/jsdoc/api/index.md --configure config/jsdoc/api/conf.json --package package.json --destination build/apidoc",
+    "verify": "vsc",
+    "vsc": "vsc"
   },
   "type": "module",
   "repository": {
@@ -129,6 +131,7 @@
     "threads": "^1.6.5",
     "topojson-client": "^3.1.0",
     "typescript": "6.0.3",
+    "verifyscript": "0.0.27",
     "vite": "^8.1.5",
     "vitest": "^4.1.8",
     "walk": "^2.3.9",

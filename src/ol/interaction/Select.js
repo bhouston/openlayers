@@ -13,6 +13,8 @@ import {createEditingStyle} from '../style/Style.js';
 import {getUid} from '../util.js';
 import Interaction from './Interaction.js';
 
+/** @import Style from '../style/Style.js' */
+
 /**
  * @enum {string}
  */
@@ -237,7 +239,7 @@ class Select extends Interaction {
 
     /**
      * @private
-     * @type {import("../style/Style.js").default|Array<import("../style/Style.js").default>|import("../style/Style.js").StyleFunction|null}
+     * @type {Style|Array<Style>|import("../style/Style.js").StyleFunction|null}
      */
     this.style_ =
       options.style !== undefined ? options.style : getDefaultStyleFunction();
@@ -300,6 +302,7 @@ class Select extends Interaction {
    * Returns the Hit-detection tolerance.
    * @return {number} Hit tolerance in pixels.
    * @api
+   * @ensures Object.is(result, this.hitTolerance_)
    */
   getHitTolerance() {
     return this.hitTolerance_;
@@ -323,6 +326,7 @@ class Select extends Interaction {
    * will be checked for features.
    * @param {number} hitTolerance Hit tolerance in pixels.
    * @api
+   * @ensures Object.is(this.hitTolerance_, hitTolerance)
    */
   setHitTolerance(hitTolerance) {
     this.hitTolerance_ = hitTolerance;
@@ -424,6 +428,7 @@ class Select extends Interaction {
 
   /**
    * @return {import("../style/Style.js").StyleLike|null} Select style.
+   * @ensures (result === null) === (this.style_ === null)
    */
   getStyle() {
     return this.style_;

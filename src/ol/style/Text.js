@@ -4,6 +4,8 @@
 import {toSize} from '../size.js';
 import Fill from './Fill.js';
 
+/** @import Stroke from './Stroke.js' */
+
 /**
  * @typedef {'point' | 'line'} TextPlacement
  * Default text placement is `'point'`. Note that
@@ -108,13 +110,13 @@ class Text {
 
     /**
      * @private
-     * @type {number|import("../size.js").Size|undefined}
+     * @type {number|Array<number>|undefined}
      */
     this.scale_ = options.scale;
 
     /**
      * @private
-     * @type {import("../size.js").Size}
+     * @type {Array<number>}
      */
     this.scaleArray_ = toSize(options.scale !== undefined ? options.scale : 1);
 
@@ -150,7 +152,7 @@ class Text {
 
     /**
      * @private
-     * @type {import("./Fill.js").default|null}
+     * @type {Fill|null}
      */
     this.fill_ =
       options.fill !== undefined
@@ -179,7 +181,7 @@ class Text {
 
     /**
      * @private
-     * @type {import("./Stroke.js").default|null}
+     * @type {Stroke|null}
      */
     this.stroke_ = options.stroke !== undefined ? options.stroke : null;
 
@@ -197,7 +199,7 @@ class Text {
 
     /**
      * @private
-     * @type {import("./Fill.js").default|null}
+     * @type {Fill|null}
      */
     this.backgroundFill_ = options.backgroundFill
       ? options.backgroundFill
@@ -205,7 +207,7 @@ class Text {
 
     /**
      * @private
-     * @type {import("./Stroke.js").default|null}
+     * @type {Stroke|null}
      */
     this.backgroundStroke_ = options.backgroundStroke
       ? options.backgroundStroke
@@ -270,6 +272,7 @@ class Text {
    * Get the `overflow` configuration.
    * @return {boolean} Let text overflow the length of the path they follow.
    * @api
+   * @ensures result === this.overflow_
    */
   getOverflow() {
     return this.overflow_;
@@ -279,6 +282,7 @@ class Text {
    * Get the font name.
    * @return {string|undefined} Font.
    * @api
+   * @ensures result === this.font_
    */
   getFont() {
     return this.font_;
@@ -288,6 +292,7 @@ class Text {
    * Get the maximum angle between adjacent characters.
    * @return {number} Angle in radians.
    * @api
+   * @ensures Object.is(result, this.maxAngle_)
    */
   getMaxAngle() {
     return this.maxAngle_;
@@ -297,6 +302,7 @@ class Text {
    * Get the label placement.
    * @return {TextPlacement} Text placement.
    * @api
+   * @ensures result === this.placement_
    */
   getPlacement() {
     return this.placement_;
@@ -306,6 +312,7 @@ class Text {
    * Get the repeat interval of the text.
    * @return {number|undefined} Repeat interval in pixels.
    * @api
+   * @ensures Object.is(result, this.repeat_)
    */
   getRepeat() {
     return this.repeat_;
@@ -315,6 +322,7 @@ class Text {
    * Get the x-offset for the text.
    * @return {number} Horizontal text offset.
    * @api
+   * @ensures Object.is(result, this.offsetX_)
    */
   getOffsetX() {
     return this.offsetX_;
@@ -324,6 +332,7 @@ class Text {
    * Get the y-offset for the text.
    * @return {number} Vertical text offset.
    * @api
+   * @ensures Object.is(result, this.offsetY_)
    */
   getOffsetY() {
     return this.offsetY_;
@@ -331,8 +340,9 @@ class Text {
 
   /**
    * Get the fill style for the text.
-   * @return {import("./Fill.js").default|null} Fill style.
+   * @return {Fill|null} Fill style.
    * @api
+   * @ensures (result === null) === (this.fill_ === null)
    */
   getFill() {
     return this.fill_;
@@ -342,6 +352,7 @@ class Text {
    * Determine whether the text rotates with the map.
    * @return {boolean|undefined} Rotate with map.
    * @api
+   * @ensures (result === undefined) === (this.rotateWithView_ === undefined)
    */
   getRotateWithView() {
     return this.rotateWithView_;
@@ -351,6 +362,7 @@ class Text {
    * Determine whether the text can be rendered upside down.
    * @return {boolean|undefined} Keep text upright.
    * @api
+   * @ensures (result === undefined) === (this.keepUpright_ === undefined)
    */
   getKeepUpright() {
     return this.keepUpright_;
@@ -360,6 +372,7 @@ class Text {
    * Get the text rotation.
    * @return {number|undefined} Rotation.
    * @api
+   * @ensures Object.is(result, this.rotation_)
    */
   getRotation() {
     return this.rotation_;
@@ -367,8 +380,9 @@ class Text {
 
   /**
    * Get the text scale.
-   * @return {number|import("../size.js").Size|undefined} Scale.
+   * @return {number|Array<number>|undefined} Scale.
    * @api
+   * @ensures (result === undefined) === (this.scale_ === undefined)
    */
   getScale() {
     return this.scale_;
@@ -376,7 +390,8 @@ class Text {
 
   /**
    * Get the symbolizer scale array.
-   * @return {import("../size.js").Size} Scale array.
+   * @return {Array<number>} Scale array.
+   * @ensures result.length === this.scaleArray_.length
    */
   getScaleArray() {
     return this.scaleArray_;
@@ -384,8 +399,9 @@ class Text {
 
   /**
    * Get the stroke style for the text.
-   * @return {import("./Stroke.js").default|null} Stroke style.
+   * @return {Stroke|null} Stroke style.
    * @api
+   * @ensures (result === null) === (this.stroke_ === null)
    */
   getStroke() {
     return this.stroke_;
@@ -395,6 +411,7 @@ class Text {
    * Get the text to be rendered.
    * @return {string|Array<string>|undefined} Text.
    * @api
+   * @ensures (result === undefined) === (this.text_ === undefined)
    */
   getText() {
     return this.text_;
@@ -404,6 +421,7 @@ class Text {
    * Get the text alignment.
    * @return {CanvasTextAlign|undefined} Text align.
    * @api
+   * @ensures (result === undefined) === (this.textAlign_ === undefined)
    */
   getTextAlign() {
     return this.textAlign_;
@@ -413,6 +431,7 @@ class Text {
    * Get the justification.
    * @return {TextJustify|undefined} Justification.
    * @api
+   * @ensures (result === undefined) === (this.justify_ === undefined)
    */
   getJustify() {
     return this.justify_;
@@ -422,6 +441,7 @@ class Text {
    * Get the text baseline.
    * @return {CanvasTextBaseline|undefined} Text baseline.
    * @api
+   * @ensures (result === undefined) === (this.textBaseline_ === undefined)
    */
   getTextBaseline() {
     return this.textBaseline_;
@@ -429,8 +449,9 @@ class Text {
 
   /**
    * Get the background fill style for the text.
-   * @return {import("./Fill.js").default|null} Fill style.
+   * @return {Fill|null} Fill style.
    * @api
+   * @ensures (result === null) === (this.backgroundFill_ === null)
    */
   getBackgroundFill() {
     return this.backgroundFill_;
@@ -438,8 +459,9 @@ class Text {
 
   /**
    * Get the background stroke style for the text.
-   * @return {import("./Stroke.js").default|null} Stroke style.
+   * @return {Stroke|null} Stroke style.
    * @api
+   * @ensures (result === null) === (this.backgroundStroke_ === null)
    */
   getBackgroundStroke() {
     return this.backgroundStroke_;
@@ -449,6 +471,7 @@ class Text {
    * Get the padding for the text.
    * @return {Array<number>|null} Padding.
    * @api
+   * @ensures (result === null) === (this.padding_ === null)
    */
   getPadding() {
     return this.padding_;
@@ -458,6 +481,7 @@ class Text {
    * Get the declutter mode of the shape
    * @return {import("./Style.js").DeclutterMode|undefined} Shape's declutter mode
    * @api
+   * @ensures (result === undefined) === (this.declutterMode_ === undefined)
    */
   getDeclutterMode() {
     return this.declutterMode_;
@@ -468,6 +492,7 @@ class Text {
    * hidden by decluttering.
    * @return {boolean|undefined} Optional setting.
    * @api
+   * @ensures (result === undefined) === (this.optional_ === undefined)
    */
   getOptional() {
     return this.optional_;
@@ -489,6 +514,7 @@ class Text {
    *
    * @param {boolean} overflow Let text overflow the path that it follows.
    * @api
+   * @ensures this.overflow_ === overflow
    */
   setOverflow(overflow) {
     this.overflow_ = overflow;
@@ -499,6 +525,7 @@ class Text {
    *
    * @param {string|undefined} font Font.
    * @api
+   * @ensures this.font_ === font
    */
   setFont(font) {
     this.font_ = font;
@@ -509,6 +536,7 @@ class Text {
    *
    * @param {number} maxAngle Angle in radians.
    * @api
+   * @ensures Object.is(this.maxAngle_, maxAngle)
    */
   setMaxAngle(maxAngle) {
     this.maxAngle_ = maxAngle;
@@ -519,6 +547,7 @@ class Text {
    *
    * @param {number} offsetX Horizontal text offset.
    * @api
+   * @ensures Object.is(this.offsetX_, offsetX)
    */
   setOffsetX(offsetX) {
     this.offsetX_ = offsetX;
@@ -529,6 +558,7 @@ class Text {
    *
    * @param {number} offsetY Vertical text offset.
    * @api
+   * @ensures Object.is(this.offsetY_, offsetY)
    */
   setOffsetY(offsetY) {
     this.offsetY_ = offsetY;
@@ -539,6 +569,7 @@ class Text {
    *
    * @param {TextPlacement} placement Placement.
    * @api
+   * @ensures this.placement_ === placement
    */
   setPlacement(placement) {
     this.placement_ = placement;
@@ -548,6 +579,7 @@ class Text {
    * Set the repeat interval of the text.
    * @param {number|undefined} [repeat] Repeat interval in pixels.
    * @api
+   * @ensures Object.is(this.repeat_, repeat)
    */
   setRepeat(repeat) {
     this.repeat_ = repeat;
@@ -576,8 +608,9 @@ class Text {
   /**
    * Set the fill.
    *
-   * @param {import("./Fill.js").default|null} fill Fill style.
+   * @param {Fill|null} fill Fill style.
    * @api
+   * @ensures (this.fill_ === null) === (fill === null)
    */
   setFill(fill) {
     this.fill_ = fill;
@@ -588,6 +621,7 @@ class Text {
    *
    * @param {number|undefined} rotation Rotation.
    * @api
+   * @ensures Object.is(this.rotation_, rotation)
    */
   setRotation(rotation) {
     this.rotation_ = rotation;
@@ -607,8 +641,9 @@ class Text {
   /**
    * Set the stroke.
    *
-   * @param {import("./Stroke.js").default|null} stroke Stroke style.
+   * @param {Stroke|null} stroke Stroke style.
    * @api
+   * @ensures (this.stroke_ === null) === (stroke === null)
    */
   setStroke(stroke) {
     this.stroke_ = stroke;
@@ -657,8 +692,9 @@ class Text {
   /**
    * Set the background fill.
    *
-   * @param {import("./Fill.js").default|null} fill Fill style.
+   * @param {Fill|null} fill Fill style.
    * @api
+   * @ensures (this.backgroundFill_ === null) === (fill === null)
    */
   setBackgroundFill(fill) {
     this.backgroundFill_ = fill;
@@ -667,8 +703,9 @@ class Text {
   /**
    * Set the background stroke.
    *
-   * @param {import("./Stroke.js").default|null} stroke Stroke style.
+   * @param {Stroke|null} stroke Stroke style.
    * @api
+   * @ensures (this.backgroundStroke_ === null) === (stroke === null)
    */
   setBackgroundStroke(stroke) {
     this.backgroundStroke_ = stroke;

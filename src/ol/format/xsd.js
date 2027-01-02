@@ -16,13 +16,16 @@ export function readBoolean(node) {
 /**
  * @param {string} string String.
  * @return {boolean|undefined} Boolean.
+ * @requires /^\s*(true|1|false|0)\s*$/.test(string) || !/true|1|false|0/.test(string)
+ * @ensures implies(string === 'true' || string === '1', result === true)
+ * @ensures implies(string === 'false' || string === '0', result === false)
+ * @ensures implies(string === '', result === undefined)
  */
 export function readBooleanString(string) {
-  const m = /^\s*(true|1)|(false|0)\s*$/.exec(string);
-  if (m) {
-    return m[1] !== undefined || false;
+  if (/^\s*(true|1)/.test(string)) {
+    return true;
   }
-  return undefined;
+  return /(false|0)\s*$/.test(string) ? false : undefined;
 }
 
 /**
@@ -47,12 +50,12 @@ export function readDecimal(node) {
 /**
  * @param {string} string String.
  * @return {number|undefined} Decimal.
+ * @ensures implies(string === '', result === undefined)
  */
 export function readDecimalString(string) {
   // FIXME check spec
-  const m = /^\s*([+\-]?\d*\.?\d+(?:e[+\-]?\d+)?)\s*$/i.exec(string);
-  if (m) {
-    return parseFloat(m[1]);
+  if (/^\s*([+\-]?\d*\.?\d+(?:e[+\-]?\d+)?)\s*$/i.test(string)) {
+    return parseFloat(string);
   }
   return undefined;
 }
@@ -69,11 +72,11 @@ export function readPositiveInteger(node) {
 /**
  * @param {string} string String.
  * @return {number|undefined} Non negative integer.
+ * @ensures implies(string === '', result === undefined)
  */
 export function readNonNegativeIntegerString(string) {
-  const m = /^\s*(\d+)\s*$/.exec(string);
-  if (m) {
-    return parseInt(m[1], 10);
+  if (/^\s*(\d+)\s*$/.test(string)) {
+    return parseInt(string, 10);
   }
   return undefined;
 }

@@ -262,6 +262,7 @@ class DblClickDragZoom extends Interaction {
 
   /**
    * @private
+   * @ensures this.handlingDoubleDownSequence_ === false && this.doubleTapTimeoutId_ === undefined
    */
   endInteraction_() {
     this.handlingDoubleDownSequence_ = false;

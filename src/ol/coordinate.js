@@ -216,7 +216,7 @@ export function degreesToStringHDMS(hemispheres, degrees, fractionDigits) {
  *     const out = format(coord, template, 2);
  *     // out is now 'Coordinate is (7.85|47.98).'
  *
- * @param {Coordinate} coordinate Coordinate.
+ * @param {Array<number>} coordinate Coordinate.
  * @param {string} template A template string with `{x}` and `{y}` placeholders
  *     that will be replaced by first and second coordinate values.
  * @param {number} [fractionDigits] The number of digits to include
@@ -234,19 +234,26 @@ export function format(coordinate, template, fractionDigits) {
 }
 
 /**
- * @param {Coordinate} coordinate1 First coordinate.
- * @param {Coordinate} coordinate2 Second coordinate.
+ * @param {Array<number>} coordinate1 First coordinate.
+ * @param {Array<number>} coordinate2 Second coordinate.
  * @return {boolean} The two coordinates are equal.
+ * @requires coordinate1.length === coordinate2.length
+ * @ensures implies(result, coordinate1.every((value, index) => value === coordinate2[index]))
  */
 export function equals(coordinate1, coordinate2) {
-  let equals = true;
+  let same = true;
+  /**
+   * @invariant -1 <= i && i < coordinate1.length && same
+   * @invariant coordinate1.every((value, index) => index <= i || value === coordinate2[index])
+   * @decreases i + 1
+   */
   for (let i = coordinate1.length - 1; i >= 0; --i) {
     if (coordinate1[i] != coordinate2[i]) {
-      equals = false;
+      same = false;
       break;
     }
   }
-  return equals;
+  return same;
 }
 
 /**
@@ -301,9 +308,12 @@ export function scale(coordinate, scale) {
 }
 
 /**
- * @param {Coordinate} coord1 First coordinate.
- * @param {Coordinate} coord2 Second coordinate.
+ * @param {Array<number>} coord1 First coordinate.
+ * @param {Array<number>} coord2 Second coordinate.
  * @return {number} Squared distance between coord1 and coord2.
+ * @requires coord1.length >= 2 && coord2.length >= 2
+ * @ensures !(result < 0)
+ * @ensures implies(Math.abs(coord1[0]) <= 1e150 && Math.abs(coord1[1]) <= 1e150 && Math.abs(coord2[0]) <= 1e150 && Math.abs(coord2[1]) <= 1e150, result >= 0)
  */
 export function squaredDistance(coord1, coord2) {
   const dx = coord1[0] - coord2[0];
@@ -312,9 +322,12 @@ export function squaredDistance(coord1, coord2) {
 }
 
 /**
- * @param {Coordinate} coord1 First coordinate.
- * @param {Coordinate} coord2 Second coordinate.
+ * @param {Array<number>} coord1 First coordinate.
+ * @param {Array<number>} coord2 Second coordinate.
  * @return {number} Distance between coord1 and coord2.
+ * @requires coord1.length >= 2 && coord2.length >= 2
+ * @requires Math.abs(coord1[0]) <= 1e150 && Math.abs(coord1[1]) <= 1e150 && Math.abs(coord2[0]) <= 1e150 && Math.abs(coord2[1]) <= 1e150
+ * @ensures result >= 0
  */
 export function distance(coord1, coord2) {
   return Math.sqrt(squaredDistance(coord1, coord2));
@@ -461,9 +474,9 @@ export function getWorldsAway(coordinate, projection, sourceExtentWidth) {
 
 /**
  * Compute the angle between p0pA and p0pB
- * @param {Coordinate} p0 Point 0
- * @param {Coordinate} pA Point A
- * @param {Coordinate} pB Point B
+ * @param {Array<number>} p0 Point 0
+ * @param {Array<number>} pA Point A
+ * @param {Array<number>} pB Point B
  * @return {number} a value in [0, 2PI]
  */
 export function angleBetween(p0, pA, pB) {

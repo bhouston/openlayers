@@ -395,6 +395,7 @@ class Translate extends PointerInteraction {
    * Returns the Hit-detection tolerance.
    * @return {number} Hit tolerance in pixels.
    * @api
+   * @ensures Object.is(result, this.hitTolerance_)
    */
   getHitTolerance() {
     return this.hitTolerance_;
@@ -405,6 +406,7 @@ class Translate extends PointerInteraction {
    * will be checked for features.
    * @param {number} hitTolerance Hit tolerance in pixels.
    * @api
+   * @ensures Object.is(this.hitTolerance_, hitTolerance)
    */
   setHitTolerance(hitTolerance) {
     this.hitTolerance_ = hitTolerance;

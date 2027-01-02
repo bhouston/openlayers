@@ -4,6 +4,8 @@
 import BaseObject from '../Object.js';
 import {get as getProjection} from '../proj.js';
 
+/** @import Projection from '../proj/Projection.js' */
+
 /**
  * @typedef {'undefined' | 'loading' | 'ready' | 'error'} State
  * State of the source, one of 'undefined', 'loading', 'ready' or 'error'.
@@ -57,7 +59,7 @@ class Source extends BaseObject {
 
     /**
      * @protected
-     * @type {import("../proj/Projection.js").default|null}
+     * @type {Projection|null}
      */
     this.projection = getProjection(options.projection);
 
@@ -88,7 +90,7 @@ class Source extends BaseObject {
 
     /**
      * @private
-     * @type {import("./Source.js").State}
+     * @type {'undefined'|'loading'|'ready'|'error'}
      */
     this.state_ = options.state !== undefined ? options.state : 'ready';
 
@@ -131,6 +133,7 @@ class Source extends BaseObject {
    * Get the attribution function for the source.
    * @return {?Attribution} Attribution function.
    * @api
+   * @ensures (result === null) === (this.attributions_ === null)
    */
   getAttributions() {
     return this.attributions_;
@@ -139,6 +142,7 @@ class Source extends BaseObject {
   /**
    * @return {boolean} Attributions are collapsible.
    * @api
+   * @ensures result === this.attributionsCollapsible_
    */
   getAttributionsCollapsible() {
     return this.attributionsCollapsible_;
@@ -146,16 +150,18 @@ class Source extends BaseObject {
 
   /**
    * Get the projection of the source.
-   * @return {import("../proj/Projection.js").default|null} Projection.
+   * @return {Projection|null} Projection.
    * @api
+   * @ensures (result === null) === (this.projection === null)
    */
   getProjection() {
     return this.projection;
   }
 
   /**
-   * @param {import("../proj/Projection.js").default} [projection] Projection.
+   * @param {Projection} [projection] Projection.
    * @return {Array<number>|null} Resolutions.
+   * @ensures result === null
    */
   getResolutions(projection) {
     return null;
@@ -201,8 +207,9 @@ class Source extends BaseObject {
 
   /**
    * Get the state of the source, see {@link import("./Source.js").State} for possible states.
-   * @return {import("./Source.js").State} State.
+   * @return {'undefined'|'loading'|'ready'|'error'} State.
    * @api
+   * @ensures result === this.state_
    */
   getState() {
     return this.state_;
@@ -217,6 +224,7 @@ class Source extends BaseObject {
 
   /**
    * @return {boolean} Use linear interpolation when resampling.
+   * @ensures result === this.interpolate_
    */
   getInterpolate() {
     return this.interpolate_;

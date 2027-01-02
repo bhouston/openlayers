@@ -314,8 +314,10 @@ export function getDefaultStyleArray() {
 
 /**
  * Function that returns the scale needed to normalize an icon image to 32 pixels.
- * @param {import("../size.js").Size} size Image size.
+ * @param {Array<number>} size Image size.
  * @return {number} Scale.
+ * @requires size.length >= 2 && size[0] > 0 && size[1] > 0
+ * @ensures result >= 0
  */
 function scaleForSize(size) {
   return 32 / Math.min(size[0], size[1]);
@@ -399,6 +401,7 @@ let TEXTAREA;
  * Function that returns a url unchanged.
  * @param {string} href Input url.
  * @return {string} Output url.
+ * @ensures result === href
  */
 function defaultIconUrlFunction(href) {
   return href;

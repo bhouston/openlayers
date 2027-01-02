@@ -69,7 +69,7 @@ class ImageWrapper extends EventTarget {
 
     /**
      * @protected
-     * @type {import("./extent.js").Extent}
+     * @type {Array<number>}
      */
     this.extent = extent;
 
@@ -113,7 +113,8 @@ class ImageWrapper extends EventTarget {
   }
 
   /**
-   * @return {import("./extent.js").Extent} Extent.
+   * @return {Array<number>} Extent.
+   * @ensures result.length === this.extent.length
    */
   getExtent() {
     return this.extent;
@@ -121,6 +122,7 @@ class ImageWrapper extends EventTarget {
 
   /**
    * @return {import('./DataTile.js').ImageLike|null} Image.
+   * @ensures (result === null) === (this.image_ === null)
    */
   getImage() {
     return this.image_;
@@ -128,6 +130,7 @@ class ImageWrapper extends EventTarget {
 
   /**
    * @return {number} PixelRatio.
+   * @ensures Object.is(result, this.pixelRatio_)
    */
   getPixelRatio() {
     return this.pixelRatio_;

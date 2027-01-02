@@ -21,6 +21,21 @@ export default [
     rules: {
       'jsdoc/reject-any-type': ['off'], //TODO: make codebase work with 'error' instead of 'off'
       'jsdoc/reject-function-type': ['off'], //TODO: make codebase work with 'error' instead of 'off'
+      'jsdoc/check-tag-names': [
+        'error',
+        {
+          definedTags: [
+            'api',
+            'observable',
+            // contracts for VerifyScript
+            'decreases',
+            'ensures',
+            'invariant',
+            'numeric',
+            'requires',
+          ],
+        },
+      ],
     },
   },
   {

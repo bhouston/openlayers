@@ -9,6 +9,9 @@
  * @param {number} max The maximum value to return.
  * @return {number} The input number if it is within bounds, or the nearest
  *     number within the bounds.
+ * @requires min <= max && !Number.isNaN(value)
+ * @ensures min <= result && result <= max
+ * @ensures implies(min <= value && value <= max, result === value)
  */
 export function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
@@ -24,6 +27,7 @@ export function clamp(value, min, max) {
  * @param {number} x2 X2.
  * @param {number} y2 Y2.
  * @return {number} Squared distance.
+ * @ensures !(result < 0)
  */
 export function squaredSegmentDistance(x, y, x1, y1, x2, y2) {
   const dx = x2 - x1;
@@ -48,6 +52,8 @@ export function squaredSegmentDistance(x, y, x1, y1, x2, y2) {
  * @param {number} x2 X2.
  * @param {number} y2 Y2.
  * @return {number} Squared distance.
+ * @ensures !(result < 0)
+ * @ensures implies(Number.isNaN(x1) || Number.isNaN(y1) || Number.isNaN(x2) || Number.isNaN(y2), Number.isNaN(result))
  */
 export function squaredDistance(x1, y1, x2, y2) {
   const dx = x2 - x1;
@@ -115,6 +121,8 @@ export function solveLinearSystem(mat) {
  *
  * @param {number} angleInRadians Angle in radians.
  * @return {number} Angle in degrees.
+ * @ensures implies(angleInRadians === 0, result === 0)
+ * @ensures implies(angleInRadians >= 0, result >= 0) && implies(angleInRadians <= 0, result <= 0)
  */
 export function toDegrees(angleInRadians) {
   return (angleInRadians * 180) / Math.PI;
@@ -125,6 +133,8 @@ export function toDegrees(angleInRadians) {
  *
  * @param {number} angleInDegrees Angle in degrees.
  * @return {number} Angle in radians.
+ * @ensures implies(angleInDegrees === 0, result === 0)
+ * @ensures implies(angleInDegrees >= 0, result >= 0) && implies(angleInDegrees <= 0, result <= 0)
  */
 export function toRadians(angleInDegrees) {
   return (angleInDegrees * Math.PI) / 180;
@@ -136,6 +146,10 @@ export function toRadians(angleInDegrees) {
  * @param {number} a Dividend.
  * @param {number} b Divisor.
  * @return {number} Modulo.
+ * @numeric int
+ * @requires b !== 0 && Math.abs(b) <= 90000000
+ * @ensures implies(b > 0, 0 <= result && result < b) && implies(0 <= a && a < b, result === a)
+ * @ensures implies(b < 0, b < result && result <= 0)
  */
 export function modulo(a, b) {
   const r = a % b;
@@ -149,6 +163,9 @@ export function modulo(a, b) {
  * @param {number} b Number
  * @param {number} x Value to be interpolated.
  * @return {number} Interpolated value.
+ * @requires Math.abs(a) <= 1e15 && Math.abs(b) <= 1e15
+ * @ensures implies(x === 0, result === a)
+ * @ensures implies(a === b && 0 <= x && x <= 1, result === a)
  */
 export function lerp(a, b, x) {
   return a + x * (b - a);
@@ -159,6 +176,9 @@ export function lerp(a, b, x) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The input number with a limited number of decimal digits.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function toFixed(n, decimals) {
   const factor = Math.pow(10, decimals);
@@ -171,6 +191,9 @@ export function toFixed(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The nearest integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function round(n, decimals) {
   return Math.round(toFixed(n, decimals));
@@ -182,6 +205,9 @@ export function round(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The next smaller integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function floor(n, decimals) {
   return Math.floor(toFixed(n, decimals));
@@ -193,6 +219,9 @@ export function floor(n, decimals) {
  * @param {number} n The input number.
  * @param {number} decimals The maximum number of decimal digits.
  * @return {number} The next bigger integer.
+ * @requires Math.abs(n) <= 1e9 && Number.isInteger(decimals) && 0 <= decimals && decimals <= 15
+ * @ensures implies(decimals === 0, Number.isInteger(result))
+ * @ensures implies(n === 0, result === 0)
  */
 export function ceil(n, decimals) {
   return Math.ceil(toFixed(n, decimals));
@@ -204,6 +233,10 @@ export function ceil(n, decimals) {
  * @param {number} min The minimum of the range (inclusive).
  * @param {number} max The maximum of the range (exclusive).
  * @return {number} The wrapped number.
+ * @numeric int
+ * @requires Math.abs(n) <= 40000000 && Math.abs(min) <= 40000000 && Math.abs(max) <= 40000000 && min < max
+ * @ensures min <= result && result < max
+ * @ensures implies(min <= n && n < max, result === n)
  */
 export function wrap(n, min, max) {
   if (n >= min && n < max) {

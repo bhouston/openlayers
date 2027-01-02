@@ -2,7 +2,7 @@
  * @module ol/control/OverviewMap
  */
 import Collection from '../Collection.js';
-import Map from '../Map.js';
+import OLMap from '../Map.js';
 import MapEventType from '../MapEventType.js';
 import MapProperty from '../MapProperty.js';
 import ObjectEventType from '../ObjectEventType.js';
@@ -173,14 +173,14 @@ class OverviewMap extends Control {
      */
     this.view_ = options.view;
 
-    const ovmap = new Map({
+    const ovmap = new OLMap({
       view: options.view,
       controls: new Collection(),
       interactions: new Collection(),
     });
 
     /**
-     * @type {Map}
+     * @type {OLMap}
      * @private
      */
     this.ovmap_ = ovmap;
@@ -630,6 +630,7 @@ class OverviewMap extends Control {
    * Return `true` if the overview map is collapsible, `false` otherwise.
    * @return {boolean} True if the widget is collapsible.
    * @api
+   * @ensures result === this.collapsible_
    */
   getCollapsible() {
     return this.collapsible_;
@@ -673,6 +674,7 @@ class OverviewMap extends Control {
    * Determine if the overview map is collapsed.
    * @return {boolean} The overview map is collapsed.
    * @api
+   * @ensures result === this.collapsed_
    */
   getCollapsed() {
     return this.collapsed_;
@@ -682,6 +684,7 @@ class OverviewMap extends Control {
    * Return `true` if the overview map view can rotate, `false` otherwise.
    * @return {boolean} True if the control view can rotate.
    * @api
+   * @ensures result === this.rotateWithView_
    */
   getRotateWithView() {
     return this.rotateWithView_;
@@ -715,8 +718,9 @@ class OverviewMap extends Control {
 
   /**
    * Return the overview map.
-   * @return {import("../Map.js").default} Overview map.
+   * @return {OLMap} Overview map.
    * @api
+   * @ensures result === this.ovmap_
    */
   getOverviewMap() {
     return this.ovmap_;

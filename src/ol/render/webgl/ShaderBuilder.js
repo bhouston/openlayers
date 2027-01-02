@@ -179,26 +179,31 @@ export class ShaderBuilder {
     );
 
     /**
+     * @type {string}
      * @private
      */
     this.strokeOffsetExpression_ = '0.';
 
     /**
+     * @type {string}
      * @private
      */
     this.strokeCapExpression_ = stringToGlsl('round');
 
     /**
+     * @type {string}
      * @private
      */
     this.strokeJoinExpression_ = stringToGlsl('round');
 
     /**
+     * @type {string}
      * @private
      */
     this.strokeMiterLimitExpression_ = '10.';
 
     /**
+     * @type {string}
      * @private
      */
     this.strokeDistanceFieldExpression_ = '-1000.';
@@ -286,6 +291,7 @@ export class ShaderBuilder {
    * in the vertex shader, and should evaluate to a `vec2` value.
    * @param {string} expression Size expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.hasSymbol_ && this.symbolSizeExpression_ === expression
    */
   setSymbolSizeExpression(expression) {
     this.hasSymbol_ = true;
@@ -295,6 +301,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol size expression
+   * @ensures result === this.symbolSizeExpression_
    */
   getSymbolSizeExpression() {
     return this.symbolSizeExpression_;
@@ -306,6 +313,7 @@ export class ShaderBuilder {
    * in the vertex shader, and should evaluate to a `float` value in radians.
    * @param {string} expression Size expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.symbolRotationExpression_ === expression
    */
   setSymbolRotationExpression(expression) {
     this.symbolRotationExpression_ = expression;
@@ -318,6 +326,7 @@ export class ShaderBuilder {
    * in the vertex shader, and should evaluate to a `vec2` value.
    * @param {string} expression Offset expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.symbolOffsetExpression_ === expression
    */
   setSymbolOffsetExpression(expression) {
     this.symbolOffsetExpression_ = expression;
@@ -326,6 +335,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol offset expression
+   * @ensures result === this.symbolOffsetExpression_
    */
   getSymbolOffsetExpression() {
     return this.symbolOffsetExpression_;
@@ -337,6 +347,7 @@ export class ShaderBuilder {
    * in the fragment shader, and should evaluate to a `vec4` value.
    * @param {string} expression Color expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.hasSymbol_ && this.symbolColorExpression_ === expression
    */
   setSymbolColorExpression(expression) {
     this.hasSymbol_ = true;
@@ -346,6 +357,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current symbol color expression
+   * @ensures result === this.symbolColorExpression_
    */
   getSymbolColorExpression() {
     return this.symbolColorExpression_;
@@ -357,6 +369,7 @@ export class ShaderBuilder {
    * in the vertex shader, and should evaluate to a `vec4` value.
    * @param {string} expression Texture coordinate expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.texCoordExpression_ === expression
    */
   setTextureCoordinateExpression(expression) {
     this.texCoordExpression_ = expression;
@@ -371,6 +384,7 @@ export class ShaderBuilder {
    * used in an `if` statement)
    * @param {string} expression Fragment discard expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.fragmentDiscardExpression_ === expression
    */
   setFragmentDiscardExpression(expression) {
     this.fragmentDiscardExpression_ = expression;
@@ -379,6 +393,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current fragment discard expression; null if none has been set
+   * @ensures result === this.fragmentDiscardExpression_
    */
   getFragmentDiscardExpression() {
     return this.fragmentDiscardExpression_;
@@ -392,6 +407,7 @@ export class ShaderBuilder {
    * in the vertex shader, and should evaluate to a `bool` value.
    * @param {string} expression Shape discard expression
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.shapeDiscardExpression_ === expression
    */
   setShapeDiscardExpression(expression) {
     this.shapeDiscardExpression_ = expression;
@@ -400,6 +416,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current shape discard expression; null if none has been set
+   * @ensures result === this.shapeDiscardExpression_
    */
   getShapeDiscardExpression() {
     return this.shapeDiscardExpression_;
@@ -410,6 +427,7 @@ export class ShaderBuilder {
    * Note: will only be used for point geometry shaders.
    * @param {boolean} rotateWithView Rotate with view
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.symbolRotateWithView_ === rotateWithView
    */
   setSymbolRotateWithView(rotateWithView) {
     this.symbolRotateWithView_ = rotateWithView;
@@ -419,6 +437,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke width expression, returning value in pixels
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.hasStroke_ && this.strokeWidthExpression_ === expression
    */
   setStrokeWidthExpression(expression) {
     this.hasStroke_ = true;
@@ -429,6 +448,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke color expression, evaluate to `vec4`: can rely on currentLengthPx and currentRadiusPx
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.hasStroke_ && this.strokeColorExpression_ === expression
    */
   setStrokeColorExpression(expression) {
     this.hasStroke_ = true;
@@ -438,6 +458,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current stroke color expression
+   * @ensures result === this.strokeColorExpression_
    */
   getStrokeColorExpression() {
     return this.strokeColorExpression_;
@@ -446,6 +467,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke color expression, evaluate to `float`
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokeOffsetExpression_ === expression
    */
   setStrokeOffsetExpression(expression) {
     this.strokeOffsetExpression_ = expression;
@@ -455,6 +477,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke line cap expression, evaluate to `float`
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokeCapExpression_ === expression
    */
   setStrokeCapExpression(expression) {
     this.strokeCapExpression_ = expression;
@@ -464,6 +487,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke line join expression, evaluate to `float`
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokeJoinExpression_ === expression
    */
   setStrokeJoinExpression(expression) {
     this.strokeJoinExpression_ = expression;
@@ -473,6 +497,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Stroke miter limit expression, evaluate to `float`
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokeMiterLimitExpression_ === expression
    */
   setStrokeMiterLimitExpression(expression) {
     this.strokeMiterLimitExpression_ = expression;
@@ -483,6 +508,7 @@ export class ShaderBuilder {
    * @param {string} expression Stroke distance field expression, evaluate to `float`
    * This can override the default distance field; can rely on currentLengthPx and currentRadiusPx
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokeDistanceFieldExpression_ === expression
    */
   setStrokeDistanceFieldExpression(expression) {
     this.strokeDistanceFieldExpression_ = expression;
@@ -497,6 +523,7 @@ export class ShaderBuilder {
    * @param {string} expression Stroke expression that evaluates to a`float; value is expected to be
    * in pixels.
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.strokePatternLengthExpression_ === expression
    */
   setStrokePatternLengthExpression(expression) {
     this.strokePatternLengthExpression_ = expression;
@@ -505,6 +532,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current stroke pattern length expression.
+   * @ensures result === this.strokePatternLengthExpression_
    */
   getStrokePatternLengthExpression() {
     return this.strokePatternLengthExpression_;
@@ -513,6 +541,7 @@ export class ShaderBuilder {
   /**
    * @param {string} expression Fill color expression, evaluate to `vec4`
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.hasFill_ && this.fillColorExpression_ === expression
    */
   setFillColorExpression(expression) {
     this.hasFill_ = true;
@@ -522,6 +551,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string} The current fill color expression
+   * @ensures result === this.fillColorExpression_
    */
   getFillColorExpression() {
     return this.fillColorExpression_;
@@ -533,6 +563,7 @@ export class ShaderBuilder {
    * compute the offset of the pattern on screen, thus avoiding precision issues.
    * @param {string} expression Size expression that evaluates to a `vec2` in pixels
    * @return {ShaderBuilder} the builder object
+   * @ensures result === this && this.fillPatternSizeExpression_ === expression
    */
   setFillPatternSizeExpression(expression) {
     this.fillPatternSizeExpression_ = expression;
@@ -541,6 +572,7 @@ export class ShaderBuilder {
 
   /**
    * @return {string|null} The current fill pattern size expression.
+   * @ensures result === this.fillPatternSizeExpression_
    */
   getFillPatternSizeExpression() {
     return this.fillPatternSizeExpression_;

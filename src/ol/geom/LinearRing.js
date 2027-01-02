@@ -153,9 +153,10 @@ class LinearRing extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'LinearRing'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'LinearRing'
    */
   getType() {
     return 'LinearRing';

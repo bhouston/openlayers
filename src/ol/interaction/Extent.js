@@ -147,7 +147,7 @@ class Extent extends PointerInteraction {
 
     /**
      * Extent of the drawn box
-     * @type {import("../extent.js").Extent|null}
+     * @type {Array<number>|null}
      * @private
      */
     this.extent_ = null;
@@ -559,9 +559,10 @@ class Extent extends PointerInteraction {
   /**
    * Returns the current drawn extent in the view projection
    *
-   * @return {import("../extent.js").Extent|null} Drawn extent in the view projection.
+   * @return {Array<number>|null} Drawn extent in the view projection.
    * @api
    * @deprecated Use {@link module:ol/interaction/Extent~Extent#getExtent} instead.
+   * @ensures (result === null) === (this.extent_ === null)
    */
   getExtentInternal() {
     return this.extent_;

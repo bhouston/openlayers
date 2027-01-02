@@ -197,6 +197,7 @@ class BingMaps extends TileImage {
    *
    * @return {string} The api key.
    * @api
+   * @ensures result === this.apiKey_
    */
   getApiKey() {
     return this.apiKey_;
@@ -207,6 +208,7 @@ class BingMaps extends TileImage {
    *
    * @return {string} The imagery set.
    * @api
+   * @ensures result === this.imagerySet_
    */
   getImagerySet() {
     return this.imagerySet_;

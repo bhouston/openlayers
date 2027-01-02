@@ -145,6 +145,7 @@ class MousePosition extends Control {
 
   /**
    * @private
+   * @ensures this.transform_ === null
    */
   handleProjectionChanged_() {
     this.transform_ = null;

@@ -36,8 +36,10 @@ class TileRange {
   }
 
   /**
-   * @param {import("./tilecoord.js").TileCoord} tileCoord Tile coordinate.
+   * @param {Array<number>} tileCoord Tile coordinate.
    * @return {boolean} Contains tile coordinate.
+   * @requires tileCoord.length === 3
+   * @ensures result === (this.minX <= tileCoord[1] && tileCoord[1] <= this.maxX && this.minY <= tileCoord[2] && tileCoord[2] <= this.maxY)
    */
   contains(tileCoord) {
     return this.containsXY(tileCoord[1], tileCoord[2]);
@@ -46,6 +48,7 @@ class TileRange {
   /**
    * @param {TileRange} tileRange Tile range.
    * @return {boolean} Contains.
+   * @ensures result === (this.minX <= tileRange.minX && tileRange.maxX <= this.maxX && this.minY <= tileRange.minY && tileRange.maxY <= this.maxY)
    */
   containsTileRange(tileRange) {
     return (
@@ -60,6 +63,7 @@ class TileRange {
    * @param {number} x Tile coordinate x.
    * @param {number} y Tile coordinate y.
    * @return {boolean} Contains coordinate.
+   * @ensures result === (this.minX <= x && x <= this.maxX && this.minY <= y && y <= this.maxY)
    */
   containsXY(x, y) {
     return this.minX <= x && x <= this.maxX && this.minY <= y && y <= this.maxY;
@@ -68,6 +72,7 @@ class TileRange {
   /**
    * @param {TileRange} tileRange Tile range.
    * @return {boolean} Equals.
+   * @ensures result === (this.minX === tileRange.minX && this.maxX === tileRange.maxX && this.minY === tileRange.minY && this.maxY === tileRange.maxY)
    */
   equals(tileRange) {
     return (
@@ -80,6 +85,10 @@ class TileRange {
 
   /**
    * @param {TileRange} tileRange Tile range.
+   * @ensures this.minX <= old(this.minX) || Number.isNaN(this.minX)
+   * @ensures this.maxX >= old(this.maxX) || Number.isNaN(this.maxX)
+   * @ensures this.minY <= old(this.minY) || Number.isNaN(this.minY)
+   * @ensures this.maxY >= old(this.maxY) || Number.isNaN(this.maxY)
    */
   extend(tileRange) {
     if (tileRange.minX < this.minX) {
@@ -98,6 +107,7 @@ class TileRange {
 
   /**
    * @return {number} Height.
+   * @ensures implies(this.minY <= this.maxY, !(result < 1))
    */
   getHeight() {
     return this.maxY - this.minY + 1;
@@ -112,6 +122,7 @@ class TileRange {
 
   /**
    * @return {number} Width.
+   * @ensures implies(this.minX <= this.maxX, !(result < 1))
    */
   getWidth() {
     return this.maxX - this.minX + 1;
@@ -120,6 +131,7 @@ class TileRange {
   /**
    * @param {TileRange} tileRange Tile range.
    * @return {boolean} Intersects.
+   * @ensures result === (this.minX <= tileRange.maxX && this.maxX >= tileRange.minX && this.minY <= tileRange.maxY && this.maxY >= tileRange.minY)
    */
   intersects(tileRange) {
     return (
@@ -138,6 +150,8 @@ class TileRange {
  * @param {number} maxY Maximum Y.
  * @param {TileRange} [tileRange] TileRange.
  * @return {TileRange} Tile range.
+ * @ensures Object.is(result.minX, minX) && Object.is(result.maxX, maxX)
+ * @ensures Object.is(result.minY, minY) && Object.is(result.maxY, maxY)
  */
 export function createOrUpdate(minX, maxX, minY, maxY, tileRange) {
   if (tileRange !== undefined) {

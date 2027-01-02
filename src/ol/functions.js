@@ -8,6 +8,7 @@ import {isThenable} from './util.js';
 /**
  * Always returns true.
  * @return {boolean} true.
+ * @ensures result === true
  */
 export function TRUE() {
   return true;
@@ -16,6 +17,7 @@ export function TRUE() {
 /**
  * Always returns false.
  * @return {boolean} false.
+ * @ensures result === false
  */
 export function FALSE() {
   return false;
@@ -33,12 +35,12 @@ export function VOID() {}
  * returned function is called twice in a row with the same arguments and the same
  * this object, it will return the value from the first call in the second call.
  *
- * @param {function(...any): ReturnType} fn The function to memoize.
- * @return {function(...any): ReturnType} The memoized function.
- * @template ReturnType
+ * @param {function(...any): Result} fn The function to memoize.
+ * @return {function(...any): Result} The memoized function.
+ * @template Result
  */
 export function memoizeOne(fn) {
-  /** @type {ReturnType} */
+  /** @type {Result} */
   let lastResult;
 
   /** @type {Array<any>|undefined} */
@@ -49,7 +51,7 @@ export function memoizeOne(fn) {
 
   /**
    * @this {*} Only need to know if `this` changed, don't care what type
-   * @return {ReturnType} Memoized value
+   * @return {Result} Memoized value
    */
   return function () {
     const nextArgs = Array.prototype.slice.call(arguments);

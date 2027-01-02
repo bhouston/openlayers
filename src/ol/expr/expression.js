@@ -197,27 +197,34 @@ export function typeName(type) {
 }
 
 /**
- * @param {ValueType} broad The broad type.
- * @param {ValueType} specific The specific type.
+ * @param {int} broad The broad type.
+ * @param {int} specific The specific type.
  * @return {boolean} The broad type includes the specific type.
+ * @requires 0 <= broad && broad <= 63 && 0 <= specific && specific <= 63
+ * @ensures implies(specific === 0 || broad === specific, result)
+ * @ensures implies(broad === 0 && specific !== 0, !result)
  */
 export function includesType(broad, specific) {
   return (broad & specific) === specific;
 }
 
 /**
- * @param {ValueType} oneType One type.
- * @param {ValueType} otherType Another type.
+ * @param {int} oneType One type.
+ * @param {int} otherType Another type.
  * @return {boolean} The set of types overlap (share a common specific type)
+ * @requires 0 <= oneType && oneType <= 63 && 0 <= otherType && otherType <= 63
+ * @ensures implies(oneType === 0 || otherType === 0, !result)
+ * @ensures implies(oneType === otherType && oneType !== 0, result)
  */
 export function overlapsType(oneType, otherType) {
   return !!(oneType & otherType);
 }
 
 /**
- * @param {ValueType} type The type.
- * @param {ValueType} expected The expected type.
+ * @param {int} type The type.
+ * @param {int} expected The expected type.
  * @return {boolean} The given type is exactly the expected type.
+ * @ensures result === (type === expected)
  */
 export function isType(type, expected) {
   return type === expected;

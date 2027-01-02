@@ -226,6 +226,7 @@ class Polygon extends SimpleGeometry {
 
   /**
    * @return {Array<number>} Ends.
+   * @ensures result.length === this.ends_.length
    */
   getEnds() {
     return this.ends_;
@@ -268,6 +269,7 @@ class Polygon extends SimpleGeometry {
    *
    * @return {number} Number of rings.
    * @api
+   * @ensures result === this.ends_.length
    */
   getLinearRingCount() {
     return this.ends_.length;
@@ -367,9 +369,10 @@ class Polygon extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'Polygon'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'Polygon'
    */
   getType() {
     return 'Polygon';
@@ -419,6 +422,7 @@ class Polygon extends SimpleGeometry {
    * @protected
    * @return {Array<number>} Ends.
    * @override
+   * @ensures result.length === this.ends_.length
    */
   getSegmentEnds() {
     return this.getEnds();

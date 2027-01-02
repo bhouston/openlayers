@@ -5,6 +5,7 @@
 /**
  * @param {*} assertion Assertion we expected to be truthy.
  * @param {string} errorMessage Error message.
+ * @ensures Boolean(assertion)
  */
 export function assert(assertion, errorMessage) {
   if (!assertion) {

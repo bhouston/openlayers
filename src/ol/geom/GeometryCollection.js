@@ -139,6 +139,7 @@ class GeometryCollection extends Geometry {
 
   /**
    * @return {Array<Geometry>} Geometries.
+   * @ensures result.length === this.geometries_.length
    */
   getGeometriesArray() {
     return this.geometries_;
@@ -208,9 +209,10 @@ class GeometryCollection extends Geometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'GeometryCollection'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'GeometryCollection'
    */
   getType() {
     return 'GeometryCollection';
@@ -235,6 +237,7 @@ class GeometryCollection extends Geometry {
 
   /**
    * @return {boolean} Is empty.
+   * @ensures result === (this.geometries_.length === 0)
    */
   isEmpty() {
     return this.geometries_.length === 0;

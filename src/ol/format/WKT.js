@@ -13,6 +13,8 @@ import {get as getProjection} from '../proj.js';
 import {transformGeometryWithOptions} from './Feature.js';
 import TextFeature from './TextFeature.js';
 
+/** @import {default as SimpleGeometry} from '../geom/SimpleGeometry.js' */
+
 /**
  * Geometry constructors
  * @enum {function (new:import("../geom/Geometry.js").default, Array<*>, import("../geom/Geometry.js").GeometryLayout)}
@@ -117,6 +119,7 @@ class Lexer {
    * @param {string} c Character.
    * @return {boolean} Whether the character is alphabetic.
    * @private
+   * @ensures implies(c === 'a' || c === 'Z', result) && implies(c === '' || c === '(' || c === ' ', !result)
    */
   isAlpha_(c) {
     return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
@@ -128,6 +131,7 @@ class Lexer {
    *     contains a dot, i.e. is a decimal number.
    * @return {boolean} Whether the character is numeric.
    * @private
+   * @ensures implies(c === '.', result === (decimal !== true)) && implies(c === '0' || c === '9', result) && implies(c === '' || c === '-' || c === 'e', !result)
    */
   isNumeric_(c, decimal) {
     decimal = decimal !== undefined ? decimal : false;
@@ -138,6 +142,7 @@ class Lexer {
    * @param {string} c Character.
    * @return {boolean} Whether the character is whitespace.
    * @private
+   * @ensures result === (c === ' ' || c === '\t' || c === '\r' || c === '\n')
    */
   isWhiteSpace_(c) {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
@@ -833,8 +838,9 @@ function encodeMultiPolygonGeometry(geom) {
 }
 
 /**
- * @param {import("../geom/SimpleGeometry.js").default} geom SimpleGeometry geometry.
+ * @param {SimpleGeometry} geom SimpleGeometry geometry.
  * @return {string} Potential dimensional information for WKT type.
+ * @ensures result === (geom.layout === 'XYZM' ? 'ZM' : geom.layout === 'XYZ' ? 'Z' : geom.layout === 'XYM' ? 'M' : '')
  */
 function encodeGeometryLayout(geom) {
   const layout = geom.getLayout();

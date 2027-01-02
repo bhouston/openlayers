@@ -3,6 +3,8 @@
  */
 import {METERS_PER_UNIT} from './Units.js';
 
+/** @import TileGrid from '../tilegrid/TileGrid.js' */
+
 /**
  * The function is called with a `number` view resolution and a
  * {@link module:ol/coordinate~Coordinate} as arguments, and returns the `number` resolution
@@ -75,7 +77,7 @@ class Projection {
      * `this.extent_` and `this.worldExtent_` must be configured properly for each
      * tile.
      * @private
-     * @type {import("./Units.js").Units}
+     * @type {'radians'|'degrees'|'ft'|'m'|'pixels'|'tile-pixels'|'us-ft'}
      */
     this.units_ = /** @type {import("./Units.js").Units} */ (options.units);
 
@@ -125,7 +127,7 @@ class Projection {
 
     /**
      * @private
-     * @type {import("../tilegrid/TileGrid.js").default|null}
+     * @type {TileGrid|null}
      */
     this.defaultTileGrid_ = null;
 
@@ -138,6 +140,7 @@ class Projection {
 
   /**
    * @return {boolean} The projection is suitable for wrapping the x-axis
+   * @ensures result === this.canWrapX_
    */
   canWrapX() {
     return this.canWrapX_;
@@ -147,6 +150,7 @@ class Projection {
    * Get the code for this projection, e.g. 'EPSG:4326'.
    * @return {string} Code.
    * @api
+   * @ensures result === this.code_
    */
   getCode() {
     return this.code_;
@@ -163,8 +167,9 @@ class Projection {
 
   /**
    * Get the units of this projection.
-   * @return {import("./Units.js").Units} Units.
+   * @return {'radians'|'degrees'|'ft'|'m'|'pixels'|'tile-pixels'|'us-ft'} Units.
    * @api
+   * @ensures result === this.units_
    */
   getUnits() {
     return this.units_;
@@ -200,6 +205,7 @@ class Projection {
    *     "west positive" coordinate systems
    * @return {string} Axis orientation.
    * @api
+   * @ensures result === this.axisOrientation_
    */
   getAxisOrientation() {
     return this.axisOrientation_;
@@ -209,6 +215,7 @@ class Projection {
    * Is this projection a global projection which spans the whole world?
    * @return {boolean} Whether the projection is global.
    * @api
+   * @ensures result === this.global_
    */
   isGlobal() {
     return this.global_;
@@ -225,14 +232,16 @@ class Projection {
   }
 
   /**
-   * @return {import("../tilegrid/TileGrid.js").default|null} The default tile grid.
+   * @return {TileGrid|null} The default tile grid.
+   * @ensures (result === null) === (this.defaultTileGrid_ === null)
    */
   getDefaultTileGrid() {
     return this.defaultTileGrid_;
   }
 
   /**
-   * @param {import("../tilegrid/TileGrid.js").default} tileGrid The default tile grid.
+   * @param {TileGrid} tileGrid The default tile grid.
+   * @ensures this.defaultTileGrid_ !== null
    */
   setDefaultTileGrid(tileGrid) {
     this.defaultTileGrid_ = tileGrid;
@@ -240,8 +249,9 @@ class Projection {
 
   /**
    * Set the validity extent for this projection.
-   * @param {import("../extent.js").Extent} extent Extent.
+   * @param {Array<number>} extent Extent.
    * @api
+   * @ensures implies(!this.global_, !this.canWrapX_)
    */
   setExtent(extent) {
     this.extent_ = extent;
@@ -272,6 +282,7 @@ class Projection {
    * Get the custom point resolution function for this projection (if set).
    * @return {GetPointResolution|undefined} The custom point
    * resolution function (if set).
+   * @ensures (result === undefined) === (this.getPointResolutionFunc_ === undefined)
    */
   getPointResolutionFunc() {
     return this.getPointResolutionFunc_;

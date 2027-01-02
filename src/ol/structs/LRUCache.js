@@ -68,6 +68,7 @@ class LRUCache {
 
   /**
    * @return {boolean} Can expire cache.
+   * @ensures result === (this.highWaterMark > 0 && this.count_ > this.highWaterMark)
    */
   canExpireCache() {
     return this.highWaterMark > 0 && this.getCount() > this.highWaterMark;
@@ -175,6 +176,7 @@ class LRUCache {
 
   /**
    * @return {number} Count.
+   * @ensures Object.is(result, this.count_)
    */
   getCount() {
     return this.count_;
@@ -292,6 +294,7 @@ class LRUCache {
    * Set a maximum number of entries for the cache.
    * @param {number} size Cache size.
    * @api
+   * @ensures Object.is(this.highWaterMark, size)
    */
   setSize(size) {
     this.highWaterMark = size;

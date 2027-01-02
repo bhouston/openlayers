@@ -164,6 +164,7 @@ class BaseObject extends Observable {
   /**
    * Get an object of all property names and values.
    * @return {Partial<NoInfer<Properties>>?} Object.
+   * @ensures (result === null) === (this.values_ === null)
    */
   getPropertiesInternal() {
     return this.values_;

@@ -388,6 +388,7 @@ class WkbReader {
 
   /**
    * @return {number|null} SRID in the EWKB. `null` if not defined.
+   * @ensures Object.is(result, this.srid_)
    */
   getSrid() {
     return this.srid_;

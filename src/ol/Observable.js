@@ -79,6 +79,7 @@ class Observable extends EventTarget {
    * its version number will be incremented.
    * @return {number} Revision.
    * @api
+   * @ensures Object.is(result, this.revision_)
    */
   getRevision() {
     return this.revision_;

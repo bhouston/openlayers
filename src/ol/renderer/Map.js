@@ -10,6 +10,8 @@ import {shared as iconImageCache} from '../style/IconImageCache.js';
 import {compose as composeTransform, makeInverse} from '../transform.js';
 import {abstract} from '../util.js';
 
+/** @import {default as OLMap} from '../Map.js' */
+
 /**
  * @template T
  * @typedef HitMatch
@@ -25,14 +27,14 @@ import {abstract} from '../util.js';
  */
 class MapRenderer extends Disposable {
   /**
-   * @param {import("../Map.js").default} map Map.
+   * @param {OLMap} map Map.
    */
   constructor(map) {
     super();
 
     /**
      * @private
-     * @type {import("../Map.js").default}
+     * @type {OLMap}
      */
     this.map_ = map;
   }
@@ -217,7 +219,8 @@ class MapRenderer extends Disposable {
   }
 
   /**
-   * @return {import("../Map.js").default} Map.
+   * @return {OLMap} Map.
+   * @ensures result === this.map_
    */
   getMap() {
     return this.map_;

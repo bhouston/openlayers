@@ -16,14 +16,15 @@ class Filter {
   constructor(tagName) {
     /**
      * @private
-     * @type {!string}
+     * @type {string}
      */
     this.tagName_ = tagName;
   }
 
   /**
    * The XML tag name for a filter.
-   * @return {!string} Name.
+   * @return {string} Name.
+   * @ensures result === this.tagName_
    */
   getTagName() {
     return this.tagName_;

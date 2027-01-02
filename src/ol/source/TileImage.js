@@ -147,6 +147,7 @@ class TileImage extends UrlTile {
 
   /**
    * @return {number} Gutter.
+   * @ensures result === 0
    */
   getGutter() {
     return 0;
@@ -156,6 +157,7 @@ class TileImage extends UrlTile {
    * Return the key to be used for all tiles in the source.
    * @return {string} The key for all tiles.
    * @override
+   * @ensures result === this.key_ + (this.interpolate_ ? '' : ':disable-interpolation')
    */
   getKey() {
     let key = super.getKey();

@@ -403,12 +403,16 @@ class Layer extends BaseLayer {
 
   /**
    * Called when a layer is not visible during a map render.
+   * @ensures this.rendered === false
    */
   unrender() {
     this.rendered = false;
   }
 
-  /** @return {string|undefined} Declutter */
+  /**
+   * @return {string|undefined} Declutter
+   * @ensures result === undefined
+   */
   getDeclutter() {
     return undefined;
   }

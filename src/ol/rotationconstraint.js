@@ -10,6 +10,8 @@ import {toRadians} from './math.js';
 /**
  * @param {number|undefined} rotation Rotation.
  * @return {number|undefined} Rotation.
+ * @ensures implies(rotation === undefined, result === undefined)
+ * @ensures implies(rotation !== undefined, result === 0)
  */
 export function disable(rotation) {
   if (rotation !== undefined) {
@@ -21,6 +23,7 @@ export function disable(rotation) {
 /**
  * @param {number|undefined} rotation Rotation.
  * @return {number|undefined} Rotation.
+ * @ensures Object.is(result, rotation)
  */
 export function none(rotation) {
   if (rotation !== undefined) {

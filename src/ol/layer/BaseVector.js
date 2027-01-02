@@ -152,6 +152,7 @@ class BaseVectorLayer extends Layer {
   /**
    * @return {string|undefined} Declutter group.
    * @override
+   * @ensures result === this.declutter_
    */
   getDeclutter() {
     return this.declutter_;
@@ -192,6 +193,8 @@ class BaseVectorLayer extends Layer {
    * option at construction or to the `setStyle` method.
    * @return {import("../style/Style.js").StyleLike|import("../style/flat.js").FlatStyleLike|null|undefined} Layer style.
    * @api
+   * @ensures (result === undefined) === (this.style_ === undefined)
+   * @ensures (result === null) === (this.style_ === null)
    */
   getStyle() {
     return this.style_;
@@ -201,6 +204,7 @@ class BaseVectorLayer extends Layer {
    * Get the style function.
    * @return {import("../style/Style.js").StyleFunction|undefined} Layer style function.
    * @api
+   * @ensures (result === undefined) === (this.styleFunction_ === undefined)
    */
   getStyleFunction() {
     return this.styleFunction_;
@@ -209,6 +213,7 @@ class BaseVectorLayer extends Layer {
   /**
    * @return {boolean} Whether the rendered layer should be updated while
    *     animating.
+   * @ensures result === this.updateWhileAnimating_
    */
   getUpdateWhileAnimating() {
     return this.updateWhileAnimating_;
@@ -217,6 +222,7 @@ class BaseVectorLayer extends Layer {
   /**
    * @return {boolean} Whether the rendered layer should be updated while
    *     interacting.
+   * @ensures result === this.updateWhileInteracting_
    */
   getUpdateWhileInteracting() {
     return this.updateWhileInteracting_;

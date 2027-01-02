@@ -104,6 +104,7 @@ class Stroke {
    * Get the stroke color.
    * @return {import("../color.js").Color|import("../colorlike.js").ColorLike|null} Color.
    * @api
+   * @ensures (result === null) === (this.color_ === null)
    */
   getColor() {
     return this.color_;
@@ -113,6 +114,7 @@ class Stroke {
    * Get the line cap type for the stroke.
    * @return {CanvasLineCap|undefined} Line cap.
    * @api
+   * @ensures (result === undefined) === (this.lineCap_ === undefined)
    */
   getLineCap() {
     return this.lineCap_;
@@ -122,6 +124,7 @@ class Stroke {
    * Get the line dash style for the stroke.
    * @return {Array<number>|null} Line dash.
    * @api
+   * @ensures (result === null) === (this.lineDash_ === null)
    */
   getLineDash() {
     return this.lineDash_;
@@ -131,6 +134,7 @@ class Stroke {
    * Get the line dash offset for the stroke.
    * @return {number|undefined} Line dash offset.
    * @api
+   * @ensures Object.is(result, this.lineDashOffset_)
    */
   getLineDashOffset() {
     return this.lineDashOffset_;
@@ -140,6 +144,7 @@ class Stroke {
    * Get the line join type for the stroke.
    * @return {CanvasLineJoin|undefined} Line join.
    * @api
+   * @ensures (result === undefined) === (this.lineJoin_ === undefined)
    */
   getLineJoin() {
     return this.lineJoin_;
@@ -149,6 +154,7 @@ class Stroke {
    * Get the miter limit for the stroke.
    * @return {number|undefined} Miter limit.
    * @api
+   * @ensures Object.is(result, this.miterLimit_)
    */
   getMiterLimit() {
     return this.miterLimit_;
@@ -158,6 +164,7 @@ class Stroke {
    * Get the line offset in pixels.
    * @return {number|undefined} Offset.
    * @api
+   * @ensures Object.is(result, this.offset_)
    */
   getOffset() {
     return this.offset_;
@@ -167,6 +174,7 @@ class Stroke {
    * Get the stroke width.
    * @return {number|undefined} Width.
    * @api
+   * @ensures Object.is(result, this.width_)
    */
   getWidth() {
     return this.width_;
@@ -207,6 +215,7 @@ class Stroke {
    *
    * @param {number|undefined} lineDashOffset Line dash offset.
    * @api
+   * @ensures Object.is(this.lineDashOffset_, lineDashOffset)
    */
   setLineDashOffset(lineDashOffset) {
     this.lineDashOffset_ = lineDashOffset;
@@ -227,6 +236,7 @@ class Stroke {
    *
    * @param {number|undefined} miterLimit Miter limit.
    * @api
+   * @ensures Object.is(this.miterLimit_, miterLimit)
    */
   setMiterLimit(miterLimit) {
     this.miterLimit_ = miterLimit;
@@ -237,6 +247,7 @@ class Stroke {
    *
    * @param {number|undefined} offset Offset.
    * @api
+   * @ensures Object.is(this.offset_, offset)
    */
   setOffset(offset) {
     this.offset_ = offset;
@@ -247,6 +258,7 @@ class Stroke {
    *
    * @param {number|undefined} width Width.
    * @api
+   * @ensures Object.is(this.width_, width)
    */
   setWidth(width) {
     this.width_ = width;

@@ -182,6 +182,7 @@ class VectorTile extends UrlTile {
 
   /**
    * @return {boolean} The source can have overlapping geometries.
+   * @ensures result === this.overlaps_
    */
   getOverlaps() {
     return this.overlaps_;
@@ -502,6 +503,7 @@ class VectorTile extends UrlTile {
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Tile pixel ratio.
    * @override
+   * @ensures Object.is(result, pixelRatio)
    */
   getTilePixelRatio(pixelRatio) {
     return pixelRatio;

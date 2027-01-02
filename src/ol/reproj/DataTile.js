@@ -322,6 +322,7 @@ class ReprojDataTile extends DataTile {
    * Get the data for the tile.
    * @return {import("../DataTile.js").Data|null} Tile data.
    * @override
+   * @ensures (result === null) === (this.reprojData_ === null)
    */
   getData() {
     return this.reprojData_;
@@ -331,6 +332,7 @@ class ReprojDataTile extends DataTile {
    * Get any loading error.
    * @return {Error|null} Loading error.
    * @override
+   * @ensures (result === null) === (this.reprojError_ === null)
    */
   getError() {
     return this.reprojError_;

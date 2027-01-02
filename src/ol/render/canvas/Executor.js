@@ -266,13 +266,14 @@ class Executor {
 
     /**
      * @private
-     * @type {import("../canvas/ZIndexContext.js").default|null}
+     * @type {ZIndexContext|null}
      */
     this.zIndexContext_ = deferredRendering ? new ZIndexContext() : null;
   }
 
   /**
-   * @return {import("../canvas/ZIndexContext.js").default|null} ZIndex context.
+   * @return {ZIndexContext|null} ZIndex context.
+   * @ensures (result === null) === (this.zIndexContext_ === null)
    */
   getZIndexContext() {
     return this.zIndexContext_;

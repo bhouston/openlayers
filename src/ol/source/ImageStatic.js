@@ -58,7 +58,7 @@ class Static extends ImageSource {
 
     /**
      * @private
-     * @type {import("../extent.js").Extent}
+     * @type {Array<number>}
      */
     this.imageExtent_ = options.imageExtent;
 
@@ -100,8 +100,9 @@ class Static extends ImageSource {
 
   /**
    * Returns the image extent
-   * @return {import("../extent.js").Extent} image extent.
+   * @return {Array<number>} image extent.
    * @api
+   * @ensures result.length === this.imageExtent_.length
    */
   getImageExtent() {
     return this.imageExtent_;
@@ -133,6 +134,7 @@ class Static extends ImageSource {
    * Return the URL used for this image source.
    * @return {string} URL.
    * @api
+   * @ensures result === this.url_
    */
   getUrl() {
     return this.url_;

@@ -77,7 +77,7 @@ import {abstract} from './util.js';
 class Tile extends EventTarget {
   /**
    * @param {import("./tilecoord.js").TileCoord} tileCoord Tile coordinate.
-   * @param {import("./TileState.js").default} state State.
+   * @param {number} state State.
    * @param {Options} [options] Tile options.
    */
   constructor(tileCoord, state, options) {
@@ -86,13 +86,13 @@ class Tile extends EventTarget {
     options = options ? options : {};
 
     /**
-     * @type {import("./tilecoord.js").TileCoord}
+     * @type {Array<number>}
      */
     this.tileCoord = tileCoord;
 
     /**
      * @protected
-     * @type {import("./TileState.js").default}
+     * @type {number}
      */
     this.state = state;
 
@@ -149,15 +149,17 @@ class Tile extends EventTarget {
 
   /**
    * Get the tile coordinate for this tile.
-   * @return {import("./tilecoord.js").TileCoord} The tile coordinate.
+   * @return {Array<number>} The tile coordinate.
    * @api
+   * @ensures result.length === this.tileCoord.length
    */
   getTileCoord() {
     return this.tileCoord;
   }
 
   /**
-   * @return {import("./TileState.js").default} State.
+   * @return {number} State.
+   * @ensures Object.is(result, this.state)
    */
   getState() {
     return this.state;
@@ -168,7 +170,7 @@ class Tile extends EventTarget {
    * it is important to set the state correctly to {@link module:ol/TileState~ERROR}
    * when the tile cannot be loaded. Otherwise the tile cannot be removed from
    * the tile queue and will block other requests.
-   * @param {import("./TileState.js").default} state State.
+   * @param {number} state State.
    * @api
    */
   setState(state) {

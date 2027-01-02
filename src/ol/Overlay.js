@@ -223,6 +223,7 @@ class Overlay extends BaseObject {
    * Get the overlay identifier which is set on constructor.
    * @return {number|string|undefined} Id.
    * @api
+   * @ensures (result === undefined) === (this.id === undefined)
    */
   getId() {
     return this.id;
@@ -586,6 +587,7 @@ class Overlay extends BaseObject {
   /**
    * returns the options this Overlay has been created with
    * @return {Options} overlay options
+   * @ensures result === this.options
    */
   getOptions() {
     return this.options;

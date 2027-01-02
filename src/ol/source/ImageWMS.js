@@ -261,6 +261,7 @@ class ImageWMS extends ImageSource {
    * Return the URL used for this WMS source.
    * @return {string|undefined} URL.
    * @api
+   * @ensures result === this.url_
    */
   getUrl() {
     return this.url_;

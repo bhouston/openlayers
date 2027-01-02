@@ -437,6 +437,7 @@ class Icon extends ImageStyle {
    * Get the icon color.
    * @return {import("../color.js").Color|null} Color.
    * @api
+   * @ensures (result === null) === (this.color_ === null)
    */
   getColor() {
     return this.color_;

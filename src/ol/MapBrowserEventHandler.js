@@ -248,6 +248,7 @@ class MapBrowserEventHandler extends Target {
    * event.
    * @return {boolean} If the left mouse button was pressed.
    * @private
+   * @ensures result === (pointerEvent.button === 0)
    */
   isMouseActionButton_(pointerEvent) {
     return pointerEvent.button === 0;

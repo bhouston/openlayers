@@ -422,9 +422,10 @@ class MultiPolygon extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'MultiPolygon'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'MultiPolygon'
    */
   getType() {
     return 'MultiPolygon';

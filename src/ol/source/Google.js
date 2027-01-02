@@ -212,6 +212,7 @@ class Google extends TileImage {
    *   }
    * });
    * ```
+   * @ensures (result === null) === (this.error_ === null)
    */
   getError() {
     return this.error_;

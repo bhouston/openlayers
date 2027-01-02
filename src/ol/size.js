@@ -26,8 +26,10 @@ export function buffer(size, num, dest) {
 
 /**
  * Determines if a size has a positive area.
- * @param {Size} size The size to test.
+ * @param {Array<number>} size The size to test.
  * @return {boolean} The size has a positive area.
+ * @requires size.length >= 2
+ * @ensures result === (size[0] > 0 && size[1] > 0)
  */
 export function hasArea(size) {
   return size[0] > 0 && size[1] > 0;

@@ -168,6 +168,7 @@ class Cluster extends VectorSource {
    * Get the distance in pixels between clusters.
    * @return {number} Distance.
    * @api
+   * @ensures Object.is(result, this.distance)
    */
   getDistance() {
     return this.distance;
@@ -177,6 +178,7 @@ class Cluster extends VectorSource {
    * Get a reference to the wrapped source.
    * @return {VectorSource<FeatureType>|null} Source.
    * @api
+   * @ensures (result === null) === (this.source === null)
    */
   getSource() {
     return this.source;
@@ -219,6 +221,7 @@ class Cluster extends VectorSource {
    * The configured minimum distance between clusters.
    * @return {number} The minimum distance in pixels.
    * @api
+   * @ensures Object.is(result, this.minDistance)
    */
   getMinDistance() {
     return this.minDistance;

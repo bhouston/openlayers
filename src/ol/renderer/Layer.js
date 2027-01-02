@@ -84,8 +84,9 @@ class LayerRenderer extends Observable {
   }
 
   /**
-   * @param {import("../pixel.js").Pixel} pixel Pixel.
+   * @param {Array<number>} pixel Pixel.
    * @return {Uint8ClampedArray|Uint8Array|Float32Array|DataView|null} Pixel data.
+   * @ensures result === null
    */
   getData(pixel) {
     return null;

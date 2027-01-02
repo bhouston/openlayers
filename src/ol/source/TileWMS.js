@@ -280,6 +280,7 @@ class TileWMS extends TileImage {
   /**
    * @return {number} Gutter.
    * @override
+   * @ensures Object.is(result, this.gutter_)
    */
   getGutter() {
     return this.gutter_;
@@ -335,6 +336,7 @@ class TileWMS extends TileImage {
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Tile pixel ratio.
    * @override
+   * @ensures implies(!this.hidpi_, result === 1)
    */
   getTilePixelRatio(pixelRatio) {
     return !this.hidpi_ || this.serverType_ === undefined ? 1 : pixelRatio;

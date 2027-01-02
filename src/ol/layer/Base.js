@@ -139,6 +139,7 @@ class BaseLayer extends BaseObject {
   /**
    * Get the background for this layer.
    * @return {BackgroundColor|false|undefined} Layer background.
+   * @ensures (result === undefined) === (this.background_ === undefined)
    */
   getBackground() {
     return this.background_;
@@ -146,6 +147,7 @@ class BaseLayer extends BaseObject {
 
   /**
    * @return {string} CSS class name.
+   * @ensures result === this.className_
    */
   getClassName() {
     return this.className_;

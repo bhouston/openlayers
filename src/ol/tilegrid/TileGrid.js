@@ -83,7 +83,7 @@ class TileGrid {
 
     /**
      * @private
-     * @type {!Array<number>}
+     * @type {Array<number>}
      */
     this.resolutions_ = resolutions;
     assert(
@@ -135,7 +135,7 @@ class TileGrid {
 
     /**
      * @private
-     * @type {Array<import("../coordinate.js").Coordinate>|null}
+     * @type {Array<Array<number>>|null}
      */
     this.origins_ = null;
     if (options.origins !== undefined) {
@@ -188,7 +188,7 @@ class TileGrid {
 
     /**
      * @private
-     * @type {import("../extent.js").Extent|null}
+     * @type {Array<number>|null}
      */
     this.extent_ = extent !== undefined ? extent : null;
 
@@ -295,8 +295,9 @@ class TileGrid {
 
   /**
    * Get the extent for this tile grid, if it was configured.
-   * @return {import("../extent.js").Extent|null} Extent.
+   * @return {Array<number>|null} Extent.
    * @api
+   * @ensures (result === null) === (this.extent_ === null)
    */
   getExtent() {
     return this.extent_;
@@ -306,6 +307,7 @@ class TileGrid {
    * Get the maximum zoom level for the grid.
    * @return {number} Max zoom.
    * @api
+   * @ensures Object.is(result, this.maxZoom)
    */
   getMaxZoom() {
     return this.maxZoom;
@@ -315,6 +317,7 @@ class TileGrid {
    * Get the minimum zoom level for the grid.
    * @return {number} Min zoom.
    * @api
+   * @ensures Object.is(result, this.minZoom)
    */
   getMinZoom() {
     return this.minZoom;
@@ -335,7 +338,8 @@ class TileGrid {
 
   /**
    * Get the list of origins for the grid.
-   * @return {Array<import("../coordinate.js").Coordinate>|null} Origin.
+   * @return {Array<Array<number>>|null} Origin.
+   * @ensures (result === null) === (this.origins_ === null)
    */
   getOrigins() {
     return this.origins_;
@@ -355,6 +359,7 @@ class TileGrid {
    * Get the list of resolutions for the tile grid.
    * @return {Array<number>} Resolutions.
    * @api
+   * @ensures result.length === this.resolutions_.length
    */
   getResolutions() {
     return this.resolutions_;
@@ -597,7 +602,7 @@ class TileGrid {
   }
 
   /**
-   * @param {import("../tilecoord.js").TileCoord} tileCoord Tile coordinate.
+   * @param {Array<number>} tileCoord Tile coordinate.
    * @return {number} Tile resolution.
    */
   getTileCoordResolution(tileCoord) {

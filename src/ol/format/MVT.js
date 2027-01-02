@@ -249,8 +249,9 @@ class MVT extends FeatureFormat {
   }
 
   /**
-   * @return {import("./Feature.js").Type} Format.
+   * @return {'arraybuffer'} Format.
    * @override
+   * @ensures result === 'arraybuffer'
    */
   getType() {
     return 'arraybuffer';

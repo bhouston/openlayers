@@ -11,6 +11,10 @@ import {
 import {abstract, getUid} from '../util.js';
 import Source from './Source.js';
 
+/** @import Projection from '../proj/Projection.js' */
+
+/** @import TileGrid from '../tilegrid/TileGrid.js' */
+
 /***
  * @template Return
  * @typedef {import("../Observable.js").OnSignature<import("../Observable.js").EventTypes, import("../events/Event.js").default, Return> &
@@ -84,7 +88,7 @@ class TileSource extends Source {
       options.tilePixelRatio !== undefined ? options.tilePixelRatio : 1;
 
     /**
-     * @type {import("../tilegrid/TileGrid.js").default|null}
+     * @type {TileGrid|null}
      * @protected
      */
     this.tileGrid = options.tileGrid !== undefined ? options.tileGrid : null;
@@ -126,8 +130,9 @@ class TileSource extends Source {
   }
 
   /**
-   * @param {import("../proj/Projection.js").default} projection Projection.
+   * @param {Projection} projection Projection.
    * @return {number} Gutter.
+   * @ensures result === 0
    */
   getGutterForProjection(projection) {
     return 0;
@@ -136,6 +141,7 @@ class TileSource extends Source {
   /**
    * Return the key to be used for all tiles in the source.
    * @return {string} The key for all tiles.
+   * @ensures result === this.key_
    */
   getKey() {
     return this.key_;
@@ -184,8 +190,9 @@ class TileSource extends Source {
 
   /**
    * Return the tile grid of the tile source.
-   * @return {import("../tilegrid/TileGrid.js").default|null} Tile grid.
+   * @return {TileGrid|null} Tile grid.
    * @api
+   * @ensures (result === null) === (this.tileGrid === null)
    */
   getTileGrid() {
     return this.tileGrid;
@@ -208,6 +215,7 @@ class TileSource extends Source {
    * provided `pixelRatio` as close as possible.
    * @param {number} pixelRatio Pixel ratio.
    * @return {number} Tile pixel ratio.
+   * @ensures Object.is(result, this.tilePixelRatio_)
    */
   getTilePixelRatio(pixelRatio) {
     return this.tilePixelRatio_;

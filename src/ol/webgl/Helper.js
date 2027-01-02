@@ -139,6 +139,7 @@ const programKeys = new WeakMap();
 /**
  * @param {string} key The cache key for the canvas.
  * @return {string} The shared cache key.
+ * @ensures result === 'shared/' + key
  */
 function getSharedCanvasCacheKey(key) {
   return 'shared/' + key;
@@ -483,6 +484,7 @@ class WebGLHelper extends Disposable {
   /**
    * @param {string} canvasCacheKey The canvas cache key.
    * @return {boolean} The provided key matches the one this helper was constructed with.
+   * @ensures result === (this.canvasCacheKey_ === 'shared/' + canvasCacheKey)
    */
   canvasCacheKeyMatches(canvasCacheKey) {
     return this.canvasCacheKey_ === getSharedCanvasCacheKey(canvasCacheKey);
@@ -1272,6 +1274,7 @@ class WebGLHelper extends Disposable {
   /**
    * WebGL context was restored
    * @private
+   * @ensures this.needsToBeRecreated_ === true
    */
   handleWebGLContextRestored() {
     this.needsToBeRecreated_ = true;
@@ -1280,6 +1283,7 @@ class WebGLHelper extends Disposable {
   /**
    * Returns whether this helper needs to be recreated, as the context was lost and then restored.
    * @return {boolean} Whether this helper needs to be recreated.
+   * @ensures result === this.needsToBeRecreated_
    */
   needsToBeRecreated() {
     return this.needsToBeRecreated_;

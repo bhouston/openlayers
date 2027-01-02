@@ -150,9 +150,10 @@ class MultiPoint extends SimpleGeometry {
 
   /**
    * Get the type of this geometry.
-   * @return {import("./Geometry.js").Type} Geometry type.
+   * @return {'MultiPoint'} Geometry type.
    * @api
    * @override
+   * @ensures result === 'MultiPoint'
    */
   getType() {
     return 'MultiPoint';

@@ -272,6 +272,7 @@ class ReprojTile extends Tile {
   /**
    * Get the HTML Canvas element for this tile.
    * @return {HTMLCanvasElement|OffscreenCanvas|null} Canvas.
+   * @ensures (result === null) === (this.canvas_ === null)
    */
   getImage() {
     return this.canvas_;

@@ -80,6 +80,7 @@ export class CustomTile extends Tile {
   /**
    * Get the image element for this tile.
    * @return {HTMLImageElement|null} Image.
+   * @ensures result === null
    */
   getImage() {
     return null;
@@ -156,6 +157,7 @@ export class CustomTile extends Tile {
    * Return the key to be used for all tiles in the source.
    * @return {string} The key for all tiles.
    * @override
+   * @ensures result === this.src_
    */
   getKey() {
     return this.src_;
@@ -371,6 +373,7 @@ class UTFGrid extends TileSource {
    * Return the template from TileJSON.
    * @return {string|undefined} The template from TileJSON.
    * @api
+   * @ensures result === this.template_
    */
   getTemplate() {
     return this.template_;

@@ -927,7 +927,7 @@ class View extends BaseObject {
    * Returns the current viewport size.
    * @private
    * @param {number} [rotation] Take into account the rotation of the viewport when giving the size
-   * @return {import("./size.js").Size} Viewport size or `[100, 100]` when no viewport is found.
+   * @return {Array<number>} Viewport size or `[100, 100]` when no viewport is found.
    */
   getViewportSize_(rotation) {
     const size = this.viewportSize_;
@@ -1045,6 +1045,7 @@ class View extends BaseObject {
    * Get the maximum resolution of the view.
    * @return {number} The maximum resolution of the view.
    * @api
+   * @ensures Object.is(result, this.maxResolution_)
    */
   getMaxResolution() {
     return /** @type {number} */ (this.maxResolution_);
@@ -1063,6 +1064,7 @@ class View extends BaseObject {
    * Get the minimum resolution of the view.
    * @return {number} The minimum resolution of the view.
    * @api
+   * @ensures Object.is(result, this.minResolution_)
    */
   getMinResolution() {
     return /** @type {number} */ (this.minResolution_);

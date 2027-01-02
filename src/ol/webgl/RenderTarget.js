@@ -81,6 +81,7 @@ class WebGLRenderTarget {
   /**
    * Returns the size of the render target texture
    * @return {Array<number>} Size of the render target texture
+   * @ensures result.length === this.size_.length
    */
   getSize() {
     return this.size_;
@@ -90,6 +91,7 @@ class WebGLRenderTarget {
    * This will cause following calls to `#readAll` or `#readPixel` to download the content of the
    * render target into memory, which is an expensive operation.
    * This content will be kept in cache but should be cleared after each new render.
+   * @ensures this.dataCacheDirty_ === true
    */
   clearCachedData() {
     this.dataCacheDirty_ = true;

@@ -8,10 +8,14 @@ import {coordinates as reverseCoordinates} from './reverse.js';
  * coordinate origin? For a coordinate system with a top-left coordinate origin,
  * the ring's orientation is clockwise when this function returns false.
  * @param {Array<number>} flatCoordinates Flat coordinates.
- * @param {number} offset Offset.
- * @param {number} end End.
- * @param {number} stride Stride.
+ * @param {int} offset Offset.
+ * @param {int} end End.
+ * @param {int} stride Stride.
  * @return {boolean|undefined} Is clockwise.
+ * @requires stride >= 2 && stride <= 4
+ * @requires 0 <= offset && 0 <= end && end <= flatCoordinates.length && offset <= end - stride
+ * @requires (end - offset) % stride === 0
+ * @ensures implies(flatCoordinates.every((value) => value === 0), result === undefined)
  */
 export function linearRingIsClockwise(flatCoordinates, offset, end, stride) {
   // https://stackoverflow.com/q/1165647/clockwise-method#1165943
@@ -19,6 +23,11 @@ export function linearRingIsClockwise(flatCoordinates, offset, end, stride) {
   let edge = 0;
   let x1 = flatCoordinates[end - stride];
   let y1 = flatCoordinates[end - stride + 1];
+  /**
+   * @invariant 0 <= offset && offset <= end && (end - offset) % stride === 0
+   * @invariant implies(flatCoordinates.every((value) => value === 0), edge === 0 && x1 === 0 && y1 === 0)
+   * @decreases end - offset
+   */
   for (; offset < end; offset += stride) {
     const x2 = flatCoordinates[offset];
     const y2 = flatCoordinates[offset + 1];

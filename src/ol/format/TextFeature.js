@@ -18,8 +18,9 @@ class TextFeature extends FeatureFormat {
   }
 
   /**
-   * @return {import("./Feature.js").Type} Format.
+   * @return {'text'} Format.
    * @override
+   * @ensures result === 'text'
    */
   getType() {
     return 'text';
@@ -122,6 +123,7 @@ class TextFeature extends FeatureFormat {
    * @param {string} text Text.
    * @protected
    * @return {import("../proj/Projection.js").default|undefined} Projection.
+   * @ensures (result === undefined) === (this.dataProjection === undefined)
    */
   readProjectionFromText(text) {
     return this.dataProjection;

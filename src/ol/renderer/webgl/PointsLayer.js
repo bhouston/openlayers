@@ -501,6 +501,7 @@ class WebGLPointsLayerRenderer extends WebGLLayerRenderer {
 
   /**
    * @private
+   * @ensures this.featureCount_ === 0
    */
   handleSourceFeatureClear_() {
     this.featureCache_ = {};

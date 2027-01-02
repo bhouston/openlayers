@@ -187,6 +187,7 @@ class ImageArcGISRest extends ImageSource {
    * Return the URL used for this ArcGIS source.
    * @return {string|undefined} URL.
    * @api
+   * @ensures result === this.url_
    */
   getUrl() {
     return this.url_;

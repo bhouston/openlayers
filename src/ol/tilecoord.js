@@ -29,10 +29,11 @@ export function createOrUpdate(z, x, y, tileCoord) {
 }
 
 /**
- * @param {number} z Z.
- * @param {number} x X.
- * @param {number} y Y.
+ * @param {int} z Z.
+ * @param {int} x X.
+ * @param {int} y Y.
  * @return {string} Key.
+ * @ensures result.length >= 5
  */
 export function getKeyZXY(z, x, y) {
   return z + '/' + x + '/' + y;
@@ -40,8 +41,10 @@ export function getKeyZXY(z, x, y) {
 
 /**
  * Get the key for a tile coord.
- * @param {TileCoord} tileCoord The tile coord.
+ * @param {Array<number>} tileCoord The tile coord.
  * @return {string} Key.
+ * @requires tileCoord.length >= 3 && tileCoord.every((value) => Number.isSafeInteger(value))
+ * @ensures result.length >= 5
  */
 export function getKey(tileCoord) {
   return getKeyZXY(tileCoord[0], tileCoord[1], tileCoord[2]);
@@ -75,14 +78,14 @@ export function getCacheKey(source, sourceKey, z, x, y) {
 /**
  * Get a tile coord given a key.
  * @param {string} key The tile coord key.
- * @return {TileCoord} The tile coord.
+ * @return {Array<number>} The tile coord.
  */
 export function fromKey(key) {
   return key.split('/').map(Number);
 }
 
 /**
- * @param {TileCoord} tileCoord Tile coord.
+ * @param {Array<number>} tileCoord Tile coord.
  * @return {number} Hash.
  */
 export function hash(tileCoord) {
@@ -90,10 +93,13 @@ export function hash(tileCoord) {
 }
 
 /**
- * @param {number} z The tile z coordinate.
- * @param {number} x The tile x coordinate.
- * @param {number} y The tile y coordinate.
+ * @param {int} z The tile z coordinate.
+ * @param {int} x The tile x coordinate.
+ * @param {int} y The tile y coordinate.
  * @return {number} Hash.
+ * @requires Math.abs(z) <= 1000 && Math.abs(x) <= 1000000000 && Math.abs(y) <= 1000000000
+ * @ensures implies(z === 0, result === x + y)
+ * @ensures implies(x === 0, result === y)
  */
 export function hashZXY(z, x, y) {
   return (x << z) + y;

@@ -187,8 +187,10 @@ function fromLonLat(longitude, latitude, zone) {
 }
 
 /**
- * @param {number} zone The zone number.
+ * @param {int} zone The zone number.
  * @return {number} The central longitude in degrees.
+ * @requires 1 <= zone && zone <= 60
+ * @ensures -177 <= result && result <= 177
  */
 function zoneToCentralLongitude(zone) {
   return (zone - 1) * 6 - 180 + 3;

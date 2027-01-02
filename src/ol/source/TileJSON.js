@@ -154,6 +154,7 @@ class TileJSON extends TileImage {
   /**
    * @return {Config|null} The tilejson object.
    * @api
+   * @ensures (result === null) === (this.tileJSON_ === null)
    */
   getTileJSON() {
     return this.tileJSON_;

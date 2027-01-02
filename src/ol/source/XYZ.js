@@ -122,6 +122,7 @@ class XYZ extends TileImage {
   /**
    * @return {number} Gutter.
    * @override
+   * @ensures Object.is(result, this.gutter_)
    */
   getGutter() {
     return this.gutter_;

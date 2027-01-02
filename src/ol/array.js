@@ -40,10 +40,13 @@ export function binarySearch(haystack, needle, comparator) {
 
 /**
  * Compare function sorting arrays in ascending order.  Safe to use for numeric values.
- * @param {*} a The first object to be compared.
- * @param {*} b The second object to be compared.
+ * @param {number} a The first object to be compared.
+ * @param {number} b The second object to be compared.
  * @return {number} A negative number, zero, or a positive number as the first
  *     argument is less than, equal to, or greater than the second.
+ * @ensures implies(a === b, result === 0)
+ * @ensures implies(a < b, result < 0)
+ * @ensures implies(a > b, result > 0)
  */
 export function ascending(a, b) {
   return a > b ? 1 : a < b ? -1 : 0;
@@ -51,10 +54,13 @@ export function ascending(a, b) {
 
 /**
  * Compare function sorting arrays in descending order.  Safe to use for numeric values.
- * @param {*} a The first object to be compared.
- * @param {*} b The second object to be compared.
+ * @param {number} a The first object to be compared.
+ * @param {number} b The second object to be compared.
  * @return {number} A negative number, zero, or a positive number as the first
  *     argument is greater than, equal to, or less than the second.
+ * @ensures implies(a === b, result === 0)
+ * @ensures implies(a > b, result < 0)
+ * @ensures implies(a < b, result > 0)
  */
 export function descending(a, b) {
   return a < b ? 1 : a > b ? -1 : 0;

@@ -21,6 +21,8 @@ import {getUid, isThenable} from '../util.js';
 import Source from './Source.js';
 import VectorEventType from './VectorEventType.js';
 
+/** @import Feature from '../format/Feature.js' */
+
 /**
  * A function that takes an {@link module:ol/extent~Extent} and a resolution as arguments, and
  * returns an array of {@link module:ol/extent~Extent} with the extents to load. Usually this
@@ -228,7 +230,7 @@ class VectorSource extends Source {
 
     /**
      * @private
-     * @type {import("../format/Feature.js").default<FeatureType>|null}
+     * @type {Feature<FeatureType>|null}
      */
     this.format_ = options.format || null;
 
@@ -733,6 +735,7 @@ class VectorSource extends Source {
    * with a {@link module:ol/Collection~Collection} as `features`.
    * @return {Collection<FeatureType>|null} The collection of features.
    * @api
+   * @ensures (result === null) === (this.featuresCollection_ === null)
    */
   getFeaturesCollection() {
     return this.featuresCollection_;
@@ -923,8 +926,9 @@ class VectorSource extends Source {
   /**
    * Get the format associated with this source.
    *
-   * @return {import("../format/Feature.js").default<FeatureType>|null}} The feature format.
+   * @return {Feature<FeatureType>|null}} The feature format.
    * @api
+   * @ensures (result === null) === (this.format_ === null)
    */
   getFormat() {
     return this.format_;
@@ -932,6 +936,7 @@ class VectorSource extends Source {
 
   /**
    * @return {boolean} The source can have overlapping geometries.
+   * @ensures result === this.overlaps_
    */
   getOverlaps() {
     return this.overlaps_;
@@ -942,6 +947,7 @@ class VectorSource extends Source {
    *
    * @return {string|import("../featureloader.js").FeatureUrlFunction|undefined} The url.
    * @api
+   * @ensures (result === undefined) === (this.url_ === undefined)
    */
   getUrl() {
     return this.url_;

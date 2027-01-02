@@ -594,6 +594,10 @@ class MixedGeometryBatch {
     return this.refToFeature_.get(ref);
   }
 
+  /**
+   * @return {boolean} The batch has no geometries.
+   * @ensures result === (this.globalCounter_ === 0)
+   */
   isEmpty() {
     return this.globalCounter_ === 0;
   }

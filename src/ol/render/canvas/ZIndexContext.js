@@ -121,6 +121,9 @@ class ZIndexContext {
     });
   }
 
+  /**
+   * @ensures this.zIndex === 0 && this.offset_ === 0 && this.instructions_.length === 0
+   */
   clear() {
     this.instructions_.length = 0;
     this.zIndex = 0;
@@ -130,6 +133,7 @@ class ZIndexContext {
   /**
    * Offsets the zIndex by the highest current zIndex. Useful for rendering multiple worlds or tiles, to
    * avoid conflicting context.clip() or context.save()/restore() calls.
+   * @ensures this.zIndex === 0 && this.offset_ === this.instructions_.length
    */
   offset() {
     this.offset_ = this.instructions_.length;

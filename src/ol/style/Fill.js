@@ -7,6 +7,8 @@ import {asArray} from '../color.js';
 import {getUid} from '../util.js';
 import {get as getIconImage} from './IconImage.js';
 
+/** @import {default as IconImage} from './IconImage.js' */
+
 /**
  * @typedef {Object} Options
  * @property {import("../color.js").Color|import("../colorlike.js").ColorLike|import('../colorlike.js').PatternDescriptor|null} [color=null] A color,
@@ -30,7 +32,7 @@ class Fill {
 
     /**
      * @private
-     * @type {import("./IconImage.js").default|null}
+     * @type {IconImage|null}
      */
     this.patternImage_ = null;
 
@@ -60,6 +62,7 @@ class Fill {
    * Get the fill color.
    * @return {import("../color.js").Color|import("../colorlike.js").ColorLike|import('../colorlike.js').PatternDescriptor|null} Color.
    * @api
+   * @ensures (result === null) === (this.color_ === null)
    */
   getColor() {
     return this.color_;
@@ -111,6 +114,7 @@ class Fill {
 
   /**
    * @return {boolean} The fill style is loading an image pattern.
+   * @ensures result === (this.patternImage_ !== null)
    */
   loading() {
     return !!this.patternImage_;

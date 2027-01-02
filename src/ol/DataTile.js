@@ -162,6 +162,7 @@ class DataTile extends Tile {
    * Get the data for the tile.
    * @return {Data|null} Tile data.
    * @api
+   * @ensures (result === null) === (this.data_ === null)
    */
   getData() {
     return this.data_;
@@ -171,6 +172,7 @@ class DataTile extends Tile {
    * Get any loading error.
    * @return {Error|null} Loading error.
    * @api
+   * @ensures (result === null) === (this.error_ === null)
    */
   getError() {
     return this.error_;

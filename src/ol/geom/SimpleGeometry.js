@@ -24,7 +24,7 @@ class SimpleGeometry extends Geometry {
 
     /**
      * @protected
-     * @type {import("./Geometry.js").GeometryLayout}
+     * @type {'XY'|'XYZ'|'XYM'|'XYZM'}
      */
     this.layout = 'XY';
 
@@ -128,6 +128,7 @@ class SimpleGeometry extends Geometry {
    * segments.
    * @protected
    * @return {Array<number>|null} Ends.
+   * @ensures result === null
    */
   getSegmentEnds() {
     return null;
@@ -186,8 +187,9 @@ class SimpleGeometry extends Geometry {
 
   /**
    * Return the {@link import("./Geometry.js").GeometryLayout layout} of the geometry.
-   * @return {import("./Geometry.js").GeometryLayout} Layout.
+   * @return {'XY'|'XYZ'|'XYM'|'XYZM'} Layout.
    * @api
+   * @ensures result === this.layout
    */
   getLayout() {
     return this.layout;
@@ -234,6 +236,7 @@ class SimpleGeometry extends Geometry {
    * @param {number} squaredTolerance Squared tolerance.
    * @return {SimpleGeometry} Simplified geometry.
    * @protected
+   * @ensures result === this
    */
   getSimplifiedGeometryInternal(squaredTolerance) {
     return this;
@@ -241,6 +244,7 @@ class SimpleGeometry extends Geometry {
 
   /**
    * @return {number} Stride.
+   * @ensures Object.is(result, this.stride)
    */
   getStride() {
     return this.stride;

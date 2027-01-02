@@ -696,6 +696,7 @@ class SentinelHub extends DataTileSource {
    *
    * @return {Error|null} A source loading error.
    * @api
+   * @ensures (result === null) === (this.error_ === null)
    */
   getError() {
     return this.error_;

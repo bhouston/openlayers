@@ -221,6 +221,7 @@ class VectorTileLayer extends BaseVectorLayer {
 
   /**
    * @return {VectorTileRenderType} The render mode.
+   * @ensures result === this.renderMode_
    */
   getRenderMode() {
     return this.renderMode_;

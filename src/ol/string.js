@@ -3,10 +3,13 @@
  */
 
 /**
- * @param {number} number Number to be formatted
- * @param {number} width The desired width
- * @param {number} [precision] Precision of the output string (i.e. number of decimal places)
+ * @param {int} number Number to be formatted
+ * @param {int} width The desired width
+ * @param {int} [precision] Precision of the output string (i.e. number of decimal places)
  * @return {string} Formatted string
+ * @requires 0 <= width && width <= 100
+ * @requires precision === undefined || (0 <= precision && precision <= 100)
+ * @ensures result.length >= width
  */
 export function padNumber(number, width, precision) {
   const numberString =

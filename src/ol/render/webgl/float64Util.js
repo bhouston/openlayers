@@ -2,6 +2,7 @@
  * Returns a low part of a float value that can be encoded to Float32 without recision loss
  * @param {number} float Number in float64 precision
  * @return {number} Low part of the float value
+ * @ensures implies(float === 0, result === 0)
  */
 export function getLowPart(float) {
   return float - getHighPart(float);
@@ -11,6 +12,7 @@ export function getLowPart(float) {
  * Returns a high part of a float value that can be encoded to Float32 without precision loss
  * @param {number} float Number in float64 precision
  * @return {number} High part of the float value
+ * @ensures implies(float === 0, result === 0)
  */
 export function getHighPart(float) {
   return Math.fround(float);
